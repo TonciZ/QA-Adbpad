@@ -80,7 +80,6 @@ private fun CategoryItem(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
                 .background(backgroundColor)
-                // The tinted fill alone is far below 3:1 against the sidebar.
                 .border(
                     width = 1.5.dp,
                     color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,

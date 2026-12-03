@@ -146,7 +146,6 @@ class TextCommandRepositoryImpl(
         }
     }
 
-    /** Returns null on success, or a human-readable reason for the first failing step. */
     private suspend fun sendLines(
         adbClient: AndroidDebugBridgeClient,
         device: Device,
@@ -174,7 +173,6 @@ class TextCommandRepositoryImpl(
         return null
     }
 
-    // `input` often exits 0 while printing a Java exception, so the output is checked as well.
     private fun describeFailure(
         cmd: String,
         result: ShellCommandResult,

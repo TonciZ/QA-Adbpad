@@ -33,7 +33,6 @@ class LogStateHolder(
 ) : PulseStore<LogState, LogAction, Nothing, AppBroadCast, AppUnicast>(initialUiState = LogState()) {
     private var selectedDevice: Device? = null
 
-    // The device the current capture came from; the selection may have moved on since.
     private var captureDevice: Device? = null
     private var logCollectorJob: Job? = null
     private val pending = mutableListOf<LogEntry>()
@@ -97,8 +96,6 @@ class LogStateHolder(
                         synchronized(pending) { pending.add(LogEntry.parse(nextId++, line)) }
                     }
                 }
-                // ponytail: logcat can emit thousands of lines per second - copying the whole list
-                // for every line froze the UI, so lines are buffered and published a few times a second.
                 launch {
                     while (isActive) {
                         delay(FLUSH_INTERVAL)
@@ -127,8 +124,6 @@ class LogStateHolder(
     }
 
     private fun clearLog() {
-        // While capturing, lines keep arriving: forget what was captured so far (on screen, in
-        // the not-yet-shown buffer and in the file) without stopping the capture.
         if (currentState.isCapturing) logCaptureRepository.markCleared() else logCaptureRepository.discardCapture()
         synchronized(pending) { pending.clear() }
         update { copy(entries = emptyList(), savedFile = "") }
@@ -136,7 +131,6 @@ class LogStateHolder(
 
     private suspend fun openSaveDialog() {
         val timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"))
-        // The device in the name saves a tester from renaming files before sending them on.
         val device = (captureDevice ?: selectedDevice)?.displayName?.replace(INVALID_FILE_CHARS, "-")?.takeIf { it.isNotBlank() }
         val name = listOfNotNull("logcat", device, timestamp).joinToString("_") + ".txt"
         val directory = settingRepository.getLogSaveDirectory().takeIf { it.isNotBlank() && File(it).isDirectory } ?: defaultDirectory()
@@ -155,8 +149,6 @@ class LogStateHolder(
         }
     }
 
-    // ponytail: the old default was the hidden app-data folder, which testers could not find
-    // again. Documents is where people look; fall back to app data when there is none.
     private fun defaultDirectory(): String {
         val documents = File(System.getProperty("user.home"), "Documents")
         return if (documents.isDirectory) {
@@ -187,7 +179,6 @@ class LogStateHolder(
                 .ifBlank { "logcat" }
         val target = File(dialog.directory, if (cleaned.contains('.')) cleaned else "$cleaned.txt")
         val lines = if (dialog.onlyShown) currentState.visibleEntries.map { it.raw } else null
-        // Without a capture file (e.g. after a restart of the capture) fall back to what is on screen.
         val saved =
             logCaptureRepository.saveCapture(target, lines) ||
                 (lines == null && logCaptureRepository.saveCapture(target, currentState.entries.map { it.raw }))

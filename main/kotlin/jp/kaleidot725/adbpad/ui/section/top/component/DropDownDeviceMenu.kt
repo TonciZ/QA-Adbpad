@@ -52,9 +52,7 @@ fun DropDownDeviceMenu(
     var dropDownWidth by remember { mutableStateOf(0) }
 
     val savedBySerial = savedDevices.associateBy { it.target.serial }
-    // Saved devices that adb does not list right now - shown so they can be reconnected or edited.
     val notConnected = savedDevices.filter { saved -> devices.none { it.serial == saved.target.serial } }
-    // adb keeps a dropped wireless device around as "offline"; it needs a reconnect, not a select.
     val offlineSerials = devices.filter { it.state == DeviceState.OFFLINE }.map { it.serial }.toSet()
 
     Box(modifier) {

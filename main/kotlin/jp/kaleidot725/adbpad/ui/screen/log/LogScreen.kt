@@ -59,7 +59,6 @@ fun LogScreen(
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         LogContent(state = state, onAction = onAction)
-        // After the content so the dialog's scrim and card are drawn on top of it.
         state.saveDialog?.let { LogSaveDialog(dialog = it, onAction = onAction) }
     }
 }
@@ -111,8 +110,6 @@ private fun LogContent(
                     }
                 }
 
-                // Saving is its own step: stopping never throws a file dialog at the user, and a
-                // capture can be looked through (and filtered) before deciding what to keep.
                 OutlinedButton(
                     onClick = { onAction(LogAction.OpenSaveDialog) },
                     enabled = !state.isCapturing && state.entries.isNotEmpty(),
@@ -229,8 +226,6 @@ private fun LogContent(
                             Modifier
                                 .fillMaxSize()
                                 .padding(start = 8.dp, top = 8.dp, bottom = 8.dp, end = 16.dp)
-                                // Scrolling up with the wheel pauses auto-scroll so the user can read,
-                                // scrolling back to the bottom resumes it.
                                 .onPointerEvent(PointerEventType.Scroll) { event ->
                                     val change = event.changes.firstOrNull()
                                     val dy = change?.scrollDelta?.y ?: 0f
@@ -279,7 +274,6 @@ private fun LevelChip(
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
-            // On the filled chip pick whichever of black/white contrasts more with the fill.
             color =
                 if (!selected) {
                     color
@@ -333,8 +327,6 @@ private fun LogLine(
 @Composable
 private fun isLightTheme(): Boolean = MaterialTheme.colorScheme.surface.luminance() > 0.5f
 
-// One set per theme: no single mid-tone reaches 4.5:1 on both white and the dark surface.
-// Every colour here is at least 4.8:1 against its theme's log background.
 private fun levelColor(
     level: LogLevel,
     isLight: Boolean,

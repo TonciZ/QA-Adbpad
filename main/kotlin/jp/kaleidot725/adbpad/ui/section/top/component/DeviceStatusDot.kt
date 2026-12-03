@@ -20,8 +20,6 @@ fun DeviceStatusDot(
     liveness: DeviceLiveness? = null,
     modifier: Modifier = Modifier,
 ) {
-    // The dot is the only status indicator here, so each colour keeps at least 3:1 against the
-    // toolbar in its theme (WCAG 1.4.11). The bright set used on dark fails on a light toolbar.
     val isLight = MaterialTheme.colorScheme.surface.luminance() > 0.5f
     val red = if (isLight) Color(0xFFC62828) else Color(0xFFF44336)
     val amber = if (isLight) Color(0xFF8A5A00) else Color(0xFFFFC107)
@@ -29,10 +27,10 @@ fun DeviceStatusDot(
     val gray = if (isLight) Color(0xFF6E6E6E) else Color(0xFF9E9E9E)
     val color =
         when {
-            state != DeviceState.DEVICE -> red // adb link down
-            liveness == DeviceLiveness.UNRESPONSIVE -> amber // connected but frozen
+            state != DeviceState.DEVICE -> red
+            liveness == DeviceLiveness.UNRESPONSIVE -> amber
             liveness == DeviceLiveness.RESPONSIVE -> green
-            else -> gray // checking or unknown
+            else -> gray
         }
     Box(
         modifier =

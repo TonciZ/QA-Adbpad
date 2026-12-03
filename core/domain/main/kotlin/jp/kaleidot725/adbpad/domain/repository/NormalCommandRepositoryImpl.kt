@@ -115,7 +115,6 @@ class NormalCommandRepositoryImpl(
                 command.requests.forEach { request ->
                     val result = adbClient.execute(request, device.serial)
 
-                    // 標準出力を取得
                     val output = result.output.trim()
                     if (output.isNotEmpty()) {
                         outputs.add(output)

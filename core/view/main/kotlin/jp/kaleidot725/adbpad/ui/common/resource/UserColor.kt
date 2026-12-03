@@ -26,13 +26,9 @@ object UserColor {
         }
     }
 
-    // Fill of a selected or running item. Kept light so 12sp secondary text on it stays above
-    // 4.5:1 in every accent; the selection itself is carried by a primary outline (see
-    // clickableBackground), because a fill this pale cannot reach 3:1 against its surroundings.
     @Composable
     fun getContentBackgroundColor(): Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
 
-    /** Favourite pin: a pink that keeps 3:1 on cards in their resting, hover and running states. */
     @Composable
     fun getFavoriteColor(): Color = if (MaterialTheme.colorScheme.surface.luminance() > 0.5) Color(0xFFC2185B) else Color(0xFFFF80AB)
 
@@ -47,32 +43,32 @@ object UserColor {
     }
 
     object Light {
-        val PRIMARY = Color(0xFF2196F3) // Bright Blue
-        val PRIMARY_VARIANT = Color(0xFFE3F2FD) // Light Blue Surface
-        val ON_PRIMARY = Color(0xFFFFFFFF) // White
-        val SECONDARY = Color(0xFF757575) // Medium Gray
-        val SECONDARY_VARIANT = Color(0xFFE0E0E0) // Light Gray
-        val ON_SECONDARY = Color(0xFFFFFFFF) // White
-        val ERROR = Color(0xFFB71C1C) // Dark red: 4.5:1 or more on white and on hover/tinted backgrounds
-        val ON_ERROR = Color(0xFFFFFFFF) // White
-        val BACKGROUND = Color(0xFFFAFAFA) // Very Light Gray
-        val ON_BACKGROUND = Color(0xFF212121) // Dark Gray
-        val SURFACE = Color(0xFFFFFFFF) // Pure White
-        val ON_SURFACE = Color(0xFF212121) // Dark Gray
+        val PRIMARY = Color(0xFF2196F3)
+        val PRIMARY_VARIANT = Color(0xFFE3F2FD)
+        val ON_PRIMARY = Color(0xFFFFFFFF)
+        val SECONDARY = Color(0xFF757575)
+        val SECONDARY_VARIANT = Color(0xFFE0E0E0)
+        val ON_SECONDARY = Color(0xFFFFFFFF)
+        val ERROR = Color(0xFFB71C1C)
+        val ON_ERROR = Color(0xFFFFFFFF)
+        val BACKGROUND = Color(0xFFFAFAFA)
+        val ON_BACKGROUND = Color(0xFF212121)
+        val SURFACE = Color(0xFFFFFFFF)
+        val ON_SURFACE = Color(0xFF212121)
     }
 
     object Dark {
-        val PRIMARY = Color(0xFF64B5F6) // Light Blue
-        val PRIMARY_VARIANT = Color(0xFF1E3A8A) // Dark Blue Surface
-        val ON_PRIMARY = Color(0xFF000000) // Black
-        val SECONDARY = Color(0xFF9E9E9E) // Light Gray
-        val SECONDARY_VARIANT = Color(0xFF424242) // Dark Gray
-        val ON_SECONDARY = Color(0xFFFFFFFF) // White
-        val ERROR = Color(0xFFFF8A80) // Light red: 4.5:1 or more on the dark surface and on hover
-        val ON_ERROR = Color(0xFF000000) // Black
-        val BACKGROUND = Color(0xFF121212) // Very Dark Gray
-        val ON_BACKGROUND = Color(0xFFE0E0E0) // Light Gray
-        val SURFACE = Color(0xFF1E1E1E) // Dark Gray
-        val ON_SURFACE = Color(0xFFE0E0E0) // Light Gray
+        val PRIMARY = Color(0xFF64B5F6)
+        val PRIMARY_VARIANT = Color(0xFF1E3A8A)
+        val ON_PRIMARY = Color(0xFF000000)
+        val SECONDARY = Color(0xFF9E9E9E)
+        val SECONDARY_VARIANT = Color(0xFF424242)
+        val ON_SECONDARY = Color(0xFFFFFFFF)
+        val ERROR = Color(0xFFFF8A80)
+        val ON_ERROR = Color(0xFF000000)
+        val BACKGROUND = Color(0xFF121212)
+        val ON_BACKGROUND = Color(0xFFE0E0E0)
+        val SURFACE = Color(0xFF1E1E1E)
+        val ON_SURFACE = Color(0xFFE0E0E0)
     }
 }

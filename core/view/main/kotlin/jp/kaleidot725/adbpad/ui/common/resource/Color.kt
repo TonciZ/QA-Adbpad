@@ -55,8 +55,6 @@ fun Modifier.clickableBackground(
     return three
 }
 
-// Used as the only boundary of dropdown buttons, so it needs 3:1 (WCAG 1.4.11): the outline role
-// (onSurface at 50%), the same as the text fields next to them, not the faint splitter colour.
 @Composable
 fun Modifier.defaultBorder(): Modifier =
     this.border(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.outline, width = 1.dp)

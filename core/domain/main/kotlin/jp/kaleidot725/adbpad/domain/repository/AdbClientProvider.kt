@@ -5,8 +5,6 @@ import com.malinskiy.adam.AndroidDebugBridgeClientFactory
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-// Each client owns a Vert.x instance (thread pools) released only by close(); cache and
-// reuse one per port instead of building a new one on every call.
 class AdbClientProvider(
     private val settingRepository: SettingRepository,
 ) {

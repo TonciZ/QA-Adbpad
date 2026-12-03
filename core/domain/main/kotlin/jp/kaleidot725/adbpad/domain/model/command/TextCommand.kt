@@ -31,12 +31,9 @@ data class TextCommand(
         SendWithNewLine,
     }
 
-    /** Characters `adb shell input text` cannot type (it only maps printable ASCII). */
     val unsupportedChars: Set<Char> get() = text.filter { it != '\n' && it != '\r' && (it < ' ' || it > '~') }.toSet()
 
     companion object {
-        // `input text` treats %s as a space and splits on real spaces, and the line runs through the
-        // device shell, so quotes, &, ;, |, $, (, ) etc. must not reach it unescaped.
         fun escapeForInputText(line: String): String = "'" + line.replace("'", "'\\''").replace(" ", "%s") + "'"
 
         fun createNew(

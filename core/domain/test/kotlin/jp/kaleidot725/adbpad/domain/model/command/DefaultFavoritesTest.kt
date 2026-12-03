@@ -14,7 +14,6 @@ class DefaultFavoritesTest {
 
     @Test
     fun `default pins are never the hidden off half of a switch`() {
-        // The command list drops "off" keys, so a default pinned by its off key would not show.
         assertTrue(DefaultFavorites.KEYS.none { it in ToggleCommandDef.OFF_KEYS })
     }
 }

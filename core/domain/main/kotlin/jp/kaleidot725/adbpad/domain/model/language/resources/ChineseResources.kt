@@ -256,7 +256,6 @@ object ChineseResources : StringResources {
     override val sortByNameAsc: String = "名稱(升序)"
     override val sortByNameDesc: String = "名稱(降序)"
 
-    // TopSection tooltips
     override val tooltipRefresh: String = "刷新"
     override val tooltipPower: String = "电源"
     override val tooltipVolumeUp: String = "音量增大"
@@ -269,7 +268,6 @@ object ChineseResources : StringResources {
     override val tooltipCheckDeviceLiveness: String = "检查设备是否响应"
     override val tooltipRestartDevice: String = "重启设备 (adb reboot)"
 
-    // Wireless ADB Dialog
     override val wirelessAdbTitle: String = "无线ADB"
     override val wirelessAdbHost: String = "IP地址"
     override val wirelessAdbPort: String = "端口"
@@ -282,7 +280,6 @@ object ChineseResources : StringResources {
     override val wirelessAdbEditTitle: String = "编辑已保存的设备"
     override val savedDeviceNotConnected: String = "已保存 - 点击连接"
 
-    // NavigationRail tooltips
     override val tooltipCommand: String = "命令"
     override val tooltipText: String = "文本"
     override val tooltipScreenshot: String = "截图"
@@ -291,16 +288,13 @@ object ChineseResources : StringResources {
     override val tooltipScrcpy: String = "启动 Scrcpy"
     override val tooltipApp: String = "应用"
 
-    // MenuBar Window menu
     override val menuWindowAlwaysOnTop: String = "始终置顶"
 
-    // Device Settings Screen
     override val deviceSettingsTitle: String = "设备设置"
     override val deviceNameSection: String = "设备名称"
     override val customDeviceNameLabel: String = "自定义名称"
     override val scrcpySettingsSection: String = "Scrcpy设置"
 
-    // Scrcpy Options Section
     override val videoOptionsSection: String = "视频选项"
     override val audioOptionsSection: String = "音频选项"
     override val displayOptionsSection: String = "显示选项"
@@ -341,7 +335,6 @@ object ChineseResources : StringResources {
     override val invalidCharactersMessage: String = "名称包含无效字符"
     override val fileNameDuplicateMessage: String = "名称已存在"
 
-    // Setting Categories
     override val categoryAppearance: String = "外观"
     override val categorySDK: String = "SDK"
     override val categoryUpdates: String = "更新"
@@ -363,11 +356,9 @@ object ChineseResources : StringResources {
     override val updateBannerDownloading: String =
         "正在下载更新。应用将自动关闭并重新打开..."
 
-    // Device Setting Categories
     override val categoryDevice: String = "设备"
     override val categoryScrcpy: String = "Scrcpy"
 
-    // Log screen
     override val tooltipLog: String = "日志"
     override val logStart: String = "开始记录"
     override val logStop: String = "停止并保存"

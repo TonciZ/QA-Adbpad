@@ -245,7 +245,6 @@ interface StringResources {
     val sortByNameAsc: String
     val sortByNameDesc: String
 
-    // TopSection tooltips
     val tooltipRefresh: String
     val tooltipPower: String
     val tooltipVolumeUp: String
@@ -258,7 +257,6 @@ interface StringResources {
     val tooltipCheckDeviceLiveness: String
     val tooltipRestartDevice: String
 
-    // Wireless ADB Dialog
     val wirelessAdbTitle: String
     val wirelessAdbHost: String
     val wirelessAdbPort: String
@@ -271,7 +269,6 @@ interface StringResources {
     val addDeviceByIp: String
     val savedDeviceNotConnected: String
 
-    // NavigationRail tooltips
     val tooltipCommand: String
     val tooltipText: String
     val tooltipScreenshot: String
@@ -280,16 +277,13 @@ interface StringResources {
     val tooltipScrcpy: String
     val tooltipApp: String
 
-    // MenuBar Window menu
     val menuWindowAlwaysOnTop: String
 
-    // Device Settings Screen
     val deviceSettingsTitle: String
     val deviceNameSection: String
     val customDeviceNameLabel: String
     val scrcpySettingsSection: String
 
-    // Scrcpy Options Section
     val videoOptionsSection: String
     val audioOptionsSection: String
     val displayOptionsSection: String
@@ -330,7 +324,6 @@ interface StringResources {
     val invalidCharactersMessage: String
     val fileNameDuplicateMessage: String
 
-    // Setting Categories
     val categoryAppearance: String
     val categorySDK: String
     val categoryUpdates: String
@@ -347,13 +340,9 @@ interface StringResources {
     val updateInstallFailed: String
     val updateBannerDownloading: String
 
-    // Device Setting Categories
     val categoryDevice: String
     val categoryScrcpy: String
 
-    // Scrcpy New Display Screen
-
-    // Log screen
     val tooltipLog: String
     val logStart: String
     val logStop: String

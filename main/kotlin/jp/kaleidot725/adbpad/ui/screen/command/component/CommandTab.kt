@@ -53,15 +53,11 @@ fun CommandTab(
             CommandTabEntry(Language.commandCategoryTime, Lucide.Clock3, NormalCommandCategory.TIME),
         )
     BoxWithConstraints(modifier = modifier) {
-        // All eight labels need about 640dp. Below that only the selected tab keeps its label,
-        // so the row fits without scrolling down to very narrow windows.
         val compact = maxWidth < FULL_LABELS_MIN_WIDTH
         Row(
             modifier =
                 Modifier
                     .horizontalScroll(scrollState)
-                    // A mouse wheel only scrolls vertically; without this the tabs past the edge
-                    // could be reached only with Shift+wheel or a touchpad.
                     .onPointerEvent(PointerEventType.Scroll) { event ->
                         val delta =
                             event.changes

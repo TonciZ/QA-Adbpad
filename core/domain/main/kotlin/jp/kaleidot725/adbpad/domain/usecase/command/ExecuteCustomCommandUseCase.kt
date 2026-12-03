@@ -10,10 +10,6 @@ class ExecuteCustomCommandUseCase(
     private val customCommandRepository: CustomCommandRepository,
     private val normalCommandOutputRepository: NormalCommandOutputRepository,
 ) {
-    /**
-     * Runs every line of [input] as an adb command, in order, stopping at the first failure.
-     * [selectedSerial] is asked per line because the selection can change while lines run.
-     */
     suspend operator fun invoke(
         input: String,
         selectedSerial: () -> String?,
@@ -22,8 +18,6 @@ class ExecuteCustomCommandUseCase(
         if (commands.isEmpty()) return
 
         val transcript = Transcript()
-        // After `adb connect <ip>` the following lines are meant for that device, even when
-        // another one is currently selected in the app or the device list has not refreshed yet.
         var connectedSerial: String? = null
 
         try {
@@ -83,8 +77,6 @@ class ExecuteCustomCommandUseCase(
 
         fun append(text: String) {
             body.append(text)
-            // ponytail: this pane is not a log viewer - keep the tail so a runaway command
-            // (`adb logcat`) cannot grow the text without bound.
             if (body.length > MAX_OUTPUT_CHARS) {
                 val cut = body.indexOf("\n", body.length - MAX_OUTPUT_CHARS)
                 body.delete(0, if (cut >= 0) cut + 1 else body.length - MAX_OUTPUT_CHARS)

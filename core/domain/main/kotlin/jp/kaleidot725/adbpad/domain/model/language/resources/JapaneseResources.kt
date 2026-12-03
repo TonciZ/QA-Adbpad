@@ -256,7 +256,6 @@ object JapaneseResources : StringResources {
     override val adbErrorMessage = "ADBサーバーを開始できませんでした、ADBの設定を変更してください"
     override val adbErrorOpenSetting = "設定を開く"
 
-    // TopSection tooltips
     override val tooltipRefresh: String = "更新"
     override val tooltipPower: String = "電源"
     override val tooltipVolumeUp: String = "音量アップ"
@@ -269,7 +268,6 @@ object JapaneseResources : StringResources {
     override val tooltipCheckDeviceLiveness: String = "デバイスの応答を確認"
     override val tooltipRestartDevice: String = "デバイスを再起動 (adb reboot)"
 
-    // Wireless ADB Dialog
     override val wirelessAdbTitle: String = "ワイヤレスADB"
     override val wirelessAdbHost: String = "IPアドレス"
     override val wirelessAdbPort: String = "ポート"
@@ -282,7 +280,6 @@ object JapaneseResources : StringResources {
     override val wirelessAdbEditTitle: String = "保存済みデバイスを編集"
     override val savedDeviceNotConnected: String = "保存済み - クリックで接続"
 
-    // NavigationRail tooltips
     override val tooltipCommand: String = "コマンド"
     override val tooltipText: String = "テキスト"
     override val tooltipScreenshot: String = "スクリーンショット"
@@ -291,16 +288,13 @@ object JapaneseResources : StringResources {
     override val tooltipScrcpy: String = "Scrcpyを起動"
     override val tooltipApp: String = "アプリ"
 
-    // MenuBar Window menu
     override val menuWindowAlwaysOnTop: String = "常に最前面に表示"
 
-    // Device Settings Screen
     override val deviceSettingsTitle: String = "デバイス設定"
     override val deviceNameSection: String = "デバイス名"
     override val customDeviceNameLabel: String = "カスタム名称"
     override val scrcpySettingsSection: String = "Scrcpy設定"
 
-    // Scrcpy Options Section
     override val videoOptionsSection: String = "映像オプション"
     override val audioOptionsSection: String = "音声オプション"
     override val displayOptionsSection: String = "表示オプション"
@@ -341,7 +335,6 @@ object JapaneseResources : StringResources {
     override val invalidCharactersMessage: String = "名前に無効な文字が含まれています"
     override val fileNameDuplicateMessage: String = "すでに同じ名前が存在します"
 
-    // Setting Categories
     override val categoryAppearance: String = "外観"
     override val categorySDK: String = "SDK"
     override val categoryUpdates: String = "アップデート"
@@ -363,11 +356,9 @@ object JapaneseResources : StringResources {
     override val updateBannerDownloading: String =
         "更新をダウンロード中です。アプリは自動的に終了して再起動します..."
 
-    // Device Setting Categories
     override val categoryDevice: String = "デバイス"
     override val categoryScrcpy: String = "Scrcpy"
 
-    // Log screen
     override val tooltipLog: String = "ログ"
     override val logStart: String = "ログ開始"
     override val logStop: String = "停止して保存"

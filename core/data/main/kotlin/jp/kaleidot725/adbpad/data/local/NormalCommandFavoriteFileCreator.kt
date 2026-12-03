@@ -20,10 +20,6 @@ object NormalCommandFavoriteFileCreator {
             false
         }
 
-    /**
-     * No file yet means favorites were never touched: seed the default pins and write them, so
-     * the file exists from then on and a user who unpins everything keeps an empty list.
-     */
     fun load(): List<String> =
         try {
             val file = FilePathUtil.getFilePath(FILE_NAME)

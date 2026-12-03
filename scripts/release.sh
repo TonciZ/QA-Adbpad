@@ -2,13 +2,11 @@
 
 set -e
 
-# Colors for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
-NC='\033[0m' # No Color
+NC='\033[0m'
 
-# Function to print colored messages
 print_info() {
     echo -e "${GREEN}[INFO]${NC} $1"
 }
@@ -21,7 +19,6 @@ print_error() {
     echo -e "${RED}[ERROR]${NC} $1"
 }
 
-# Check if version argument is provided
 if [ -z "$1" ]; then
     print_error "バージョン番号を指定してください"
     echo "使い方: ./release.sh <version>"
@@ -32,7 +29,6 @@ fi
 VERSION=$1
 TAG_NAME="v${VERSION}"
 
-# Validate version format (X.Y.Z)
 if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     print_error "バージョン番号のフォーマットが正しくありません (X.Y.Z形式で指定してください)"
     echo "例: 3.2.0"
@@ -41,7 +37,6 @@ fi
 
 print_info "バージョン ${TAG_NAME} のリリースを開始します"
 
-# Check if we're on main branch
 CURRENT_BRANCH=$(git branch --show-current)
 if [ "$CURRENT_BRANCH" != "main" ]; then
     print_warn "現在のブランチは '${CURRENT_BRANCH}' です"
@@ -56,29 +51,23 @@ if [ "$CURRENT_BRANCH" != "main" ]; then
     fi
 fi
 
-# Check if working directory is clean
 if [ -n "$(git status --porcelain)" ]; then
     print_error "作業ディレクトリに未コミットの変更があります"
     git status --short
     exit 1
 fi
 
-# Update version in build.gradle.kts
 print_info "build.gradle.kts のバージョンを更新中..."
 BUILD_FILE="build.gradle.kts"
 
-# Create temporary file for sed operation
 if [[ "$OSTYPE" == "darwin"* ]]; then
-    # macOS
     sed -i '' "s/^version = \".*\"/version = \"${VERSION}\"/" "$BUILD_FILE"
     sed -i '' "s/packageVersion = \".*\"/packageVersion = \"${VERSION}\"/" "$BUILD_FILE"
 else
-    # Linux
     sed -i "s/^version = \".*\"/version = \"${VERSION}\"/" "$BUILD_FILE"
     sed -i "s/packageVersion = \".*\"/packageVersion = \"${VERSION}\"/" "$BUILD_FILE"
 fi
 
-# Verify the changes
 if grep -q "version = \"${VERSION}\"" "$BUILD_FILE"; then
     print_info "バージョンを ${VERSION} に更新しました"
 else
@@ -86,7 +75,6 @@ else
     exit 1
 fi
 
-# Commit the version change
 print_info "変更をコミット中..."
 git add "$BUILD_FILE"
 if git diff --cached --quiet; then
@@ -97,7 +85,6 @@ else
 Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>"
 fi
 
-# Create and push tag
 print_info "タグ ${TAG_NAME} を作成中..."
 git tag -a "$TAG_NAME" -m "$TAG_NAME"
 
@@ -105,10 +92,8 @@ print_info "変更とタグをプッシュ中..."
 git push origin main
 git push origin "$TAG_NAME"
 
-# Generate release notes from recent commits
 print_info "リリースノートを生成中..."
 
-# Get commits since last tag
 LAST_TAG=$(git tag --sort=-v:refname | grep -v "$TAG_NAME" | head -1)
 if [ -n "$LAST_TAG" ]; then
     print_info "前回のタグ: ${LAST_TAG}"
@@ -118,7 +103,6 @@ else
     COMMITS=$(git log ${TAG_NAME} --oneline --no-merges | head -20)
 fi
 
-# Create draft release
 print_info "GitHubリリースを作成中..."
 gh release create "$TAG_NAME" \
     --title "$TAG_NAME" \

@@ -56,7 +56,6 @@ fun WirelessAdbDialog(
                 style = MaterialTheme.typography.titleMedium,
             )
 
-            // For someone who has never enabled debugging on a TV: the four steps, on demand.
             Text(
                 text = Language.wirelessAdbHelpTitle,
                 style = MaterialTheme.typography.bodySmall,
@@ -169,7 +168,6 @@ fun WirelessAdbDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                // Saves without connecting, e.g. to fix the IP of a device that is not reachable yet.
                 OutlinedButton(
                     onClick = { onSave(host, portNum, name) },
                     enabled = hostValid && !loading,

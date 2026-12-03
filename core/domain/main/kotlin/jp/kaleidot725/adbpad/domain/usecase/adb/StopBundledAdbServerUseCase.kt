@@ -6,11 +6,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 
-/**
- * The adb server outlives the app. When it was started from the adb inside the install folder
- * it keeps those files locked, which blocks the installer on update or uninstall - so stop it.
- * A server started from the user's own adb (custom path in Settings) is left alone.
- */
 class StopBundledAdbServerUseCase(
     private val settingRepository: SettingRepository,
 ) {
@@ -21,7 +16,6 @@ class StopBundledAdbServerUseCase(
                 val process = AdbBinary.processBuilder(settingRepository, "kill-server").start()
                 if (!process.waitFor(TIMEOUT_SECONDS, TimeUnit.SECONDS)) process.destroyForcibly()
             } catch (_: Exception) {
-                // best-effort: exiting must never be blocked by adb
             }
         }
     }

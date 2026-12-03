@@ -256,7 +256,6 @@ object EnglishResources : StringResources {
     override val sortByNameAsc: String = "Name(Asc)"
     override val sortByNameDesc: String = "Name(Desc)"
 
-    // TopSection tooltips
     override val tooltipRefresh: String = "Refresh"
     override val tooltipPower: String = "Power"
     override val tooltipVolumeUp: String = "Volume Up"
@@ -269,7 +268,6 @@ object EnglishResources : StringResources {
     override val tooltipCheckDeviceLiveness: String = "Check if device is responding"
     override val tooltipRestartDevice: String = "Restart device (adb reboot)"
 
-    // Wireless ADB Dialog
     override val wirelessAdbTitle: String = "Wireless ADB"
     override val wirelessAdbHost: String = "IP Address"
     override val wirelessAdbPort: String = "Port"
@@ -282,7 +280,6 @@ object EnglishResources : StringResources {
     override val wirelessAdbEditTitle: String = "Edit saved device"
     override val savedDeviceNotConnected: String = "Saved - click to connect"
 
-    // NavigationRail tooltips
     override val tooltipCommand: String = "Command"
     override val tooltipText: String = "Text"
     override val tooltipScreenshot: String = "Screenshot"
@@ -291,16 +288,13 @@ object EnglishResources : StringResources {
     override val tooltipScrcpy: String = "Launch Scrcpy"
     override val tooltipApp: String = "Apps"
 
-    // MenuBar Window menu
     override val menuWindowAlwaysOnTop: String = "Always on Top"
 
-    // Device Settings Screen
     override val deviceSettingsTitle: String = "Device Settings"
     override val deviceNameSection: String = "Device Name"
     override val customDeviceNameLabel: String = "Custom Name"
     override val scrcpySettingsSection: String = "Scrcpy Settings"
 
-    // Scrcpy Options Section
     override val videoOptionsSection: String = "Video Options"
     override val audioOptionsSection: String = "Audio Options"
     override val displayOptionsSection: String = "Display Options"
@@ -341,7 +335,6 @@ object EnglishResources : StringResources {
     override val invalidCharactersMessage: String = "Invalid characters in name"
     override val fileNameDuplicateMessage: String = "Name already exists"
 
-    // Setting Categories
     override val categoryAppearance: String = "Appearance"
     override val categorySDK: String = "SDK"
     override val categoryUpdates: String = "Updates"
@@ -363,11 +356,9 @@ object EnglishResources : StringResources {
     override val updateBannerDownloading: String =
         "Downloading the update. The app will close and reopen by itself..."
 
-    // Device Setting Categories
     override val categoryDevice: String = "Device"
     override val categoryScrcpy: String = "Scrcpy"
 
-    // Log screen
     override val tooltipLog: String = "Log"
     override val logStart: String = "Start Logs"
     override val logStop: String = "Stop & Save"

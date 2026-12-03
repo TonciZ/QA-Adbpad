@@ -477,7 +477,6 @@ object Language : StringResources {
     override val sortByNameDesc: String
         get() = getCurrentResources().sortByNameDesc
 
-    // TopSection tooltips
     override val tooltipRefresh: String
         get() = getCurrentResources().tooltipRefresh
     override val tooltipPower: String
@@ -501,7 +500,6 @@ object Language : StringResources {
     override val tooltipRestartDevice: String
         get() = getCurrentResources().tooltipRestartDevice
 
-    // Wireless ADB Dialog
     override val wirelessAdbTitle: String
         get() = getCurrentResources().wirelessAdbTitle
     override val wirelessAdbHost: String
@@ -525,7 +523,6 @@ object Language : StringResources {
     override val savedDeviceNotConnected: String
         get() = getCurrentResources().savedDeviceNotConnected
 
-    // NavigationRail tooltips
     override val tooltipCommand: String
         get() = getCurrentResources().tooltipCommand
     override val tooltipText: String
@@ -541,11 +538,9 @@ object Language : StringResources {
     override val tooltipApp: String
         get() = getCurrentResources().tooltipApp
 
-    // MenuBar Window menu
     override val menuWindowAlwaysOnTop: String
         get() = getCurrentResources().menuWindowAlwaysOnTop
 
-    // Device Settings Screen
     override val deviceSettingsTitle: String
         get() = getCurrentResources().deviceSettingsTitle
     override val deviceNameSection: String
@@ -555,7 +550,6 @@ object Language : StringResources {
     override val scrcpySettingsSection: String
         get() = getCurrentResources().scrcpySettingsSection
 
-    // Scrcpy Options Section
     override val videoOptionsSection: String
         get() = getCurrentResources().videoOptionsSection
     override val audioOptionsSection: String
@@ -632,7 +626,6 @@ object Language : StringResources {
     override val fileNameDuplicateMessage: String
         get() = getCurrentResources().fileNameDuplicateMessage
 
-    // Setting Categories
     override val categoryAppearance: String
         get() = getCurrentResources().categoryAppearance
     override val categorySDK: String
@@ -664,13 +657,11 @@ object Language : StringResources {
     override val updateBannerDownloading: String
         get() = getCurrentResources().updateBannerDownloading
 
-    // Device Setting Categories
     override val categoryDevice: String
         get() = getCurrentResources().categoryDevice
     override val categoryScrcpy: String
         get() = getCurrentResources().categoryScrcpy
 
-    // Log screen
     override val tooltipLog: String
         get() = getCurrentResources().tooltipLog
     override val logStart: String

@@ -90,7 +90,6 @@ fun CommandItemCard(
                 text = detail,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                // Two lines fit every built-in description; the tile no longer reserves a third.
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -103,14 +102,12 @@ fun CommandItemCard(
                         checked = toggleState ?: false,
                         onCheckedChange = { onToggle() },
                         enabled = canExecute,
-                        // The default outline (onSurface at 50%) drops below 3:1 on a hovered or running card.
                         colors = SwitchDefaults.colors(uncheckedBorderColor = MaterialTheme.colorScheme.onSurface),
                     )
                 } else {
                     Button(
                         onClick = onExecute,
                         enabled = canExecute,
-                        // Same height as the Switch, so toggle tiles and run tiles line up.
                         modifier = Modifier.height(32.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                     ) {

@@ -28,7 +28,6 @@ class DeviceRepositoryImpl(
         val rawDevices = client().execute(request = ListDevicesRequest())
         val devices =
             rawDevices.map { rawDevice ->
-                // Create temporary device for settings lookup
                 val tempDevice = Device(rawDevice.serial, "", rawDevice.state.convert())
                 val deviceSettings = deviceSettingsRepository.getDeviceSettings(tempDevice)
                 Device(

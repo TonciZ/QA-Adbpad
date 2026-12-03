@@ -21,7 +21,6 @@ class LaunchScrcpyUseCase(
     private val scrcpyProcessRepository: ScrcpyProcessRepository,
     private val deviceSettingsRepository: DeviceSettingsRepository,
 ) {
-    /** Starts mirroring. Returns null on success, otherwise a message that can be shown to the user. */
     suspend operator fun invoke(
         device: Device,
         tierPreset: ScrcpyTierPreset? = null,
@@ -37,13 +36,6 @@ class LaunchScrcpyUseCase(
         val adbSettings = settingRepository.getSdkPath()
         val adbPath = adbSettings.adbExecutable
 
-        // ponytail: this freeze reproduces with plain native scrcpy too (confirmed - not
-        // specific to our app or to profiled devices), so every launch gets the same reset,
-        // every time, regardless of whether a profile exists: kill any leftover on-device
-        // scrcpy-server AND drop any adb reverse/forward tunnels it left behind. A stale
-        // tunnel from a killed session can make the *next* connect's control channel hang
-        // while video is already being pushed - the device looks frozen even though adb
-        // itself stays responsive.
         flushDeviceConnectionState(device.serial)
 
         val deviceSettings = deviceSettingsRepository.getDeviceSettings(device)
@@ -52,17 +44,10 @@ class LaunchScrcpyUseCase(
             if (profile != null) deviceSettings.scrcpyOptions.copy(videoEncoder = profile.videoEncoder) else deviceSettings.scrcpyOptions
         val scrcpyOptions = tierPreset?.applyTo(baseOptions) ?: baseOptions
 
-        // ponytail: root-cause fix from raw scrcpy testing - some Android TV SoCs (Amlogic
-        // vendor hw encoder) freeze if scrcpy connects immediately after `adb connect`/app
-        // launch. Pace every connection the same way; use the profile's tuned settle delay
-        // when one exists, otherwise a safe default.
         pacedConnect(device.serial, profile?.settleDelayMs ?: DEFAULT_SETTLE_DELAY_MS)
 
         val displayName = deviceSettings.customName ?: device.name
         val client = ScrcpyClient.create(binaryPath = scrcpyPath, adbPath = adbPath)
-        // ponytail: mirror() is a blocking call with no internal timeout - if the device-side
-        // scrcpy-server never responds (frozen/weak TV box), it hangs forever. Bound it so the
-        // app doesn't appear to hang along with the device, and clean up the stale server after.
         val result =
             withTimeoutOrNull(LAUNCH_TIMEOUT_MS) {
                 withContext(Dispatchers.IO) {
@@ -125,8 +110,6 @@ class LaunchScrcpyUseCase(
 
         return when (result) {
             is ScrcpyResult.Success -> {
-                // ponytail: "started" only means the process was spawned. scrcpy reports real
-                // problems (device unauthorized, encoder refused) by exiting a moment later.
                 delay(EARLY_EXIT_CHECK_MS)
                 if (result.process.isAlive) {
                     scrcpyProcessRepository.storeProcess(device.serial, result.process)
@@ -146,7 +129,6 @@ class LaunchScrcpyUseCase(
         }
     }
 
-    // Only what is already buffered - never blocks on a stream that might stay open.
     private fun readAvailable(stream: InputStream?): String =
         try {
             val available = stream?.available() ?: 0
@@ -164,16 +146,12 @@ class LaunchScrcpyUseCase(
             val process = AdbBinary.processBuilder(settingRepository, "-s", serial, "shell", "echo", "warmup").start()
             process.waitFor(3, java.util.concurrent.TimeUnit.SECONDS)
         } catch (_: Exception) {
-            // best-effort readiness ping, proceed to launch regardless
         }
         delay(READINESS_PING_SETTLE_MS)
     }
 
     private suspend fun flushDeviceConnectionState(serial: String) {
         runAdbBestEffort(serial, "shell", "pkill", "-f", "app_process.*scrcpy")
-        // ponytail: scrcpy tunnels its control/video socket via adb reverse (falls back to
-        // forward) - a killed session can leave that tunnel bound to a dead local port, which
-        // then wedges the next session's control channel while video keeps streaming.
         runAdbBestEffort(serial, "reverse", "--remove-all")
         runAdbBestEffort(serial, "forward", "--remove-all")
     }
@@ -184,13 +162,10 @@ class LaunchScrcpyUseCase(
     ) {
         try {
             val process = AdbBinary.processBuilder(settingRepository, "-s", serial, *args).start()
-            // ponytail: a wedged device can leave any of these shell/reverse/forward calls
-            // hanging forever with no timeout, blocking every launch attempt. Bound them.
             if (!process.waitFor(3, java.util.concurrent.TimeUnit.SECONDS)) {
                 process.destroyForcibly()
             }
         } catch (_: Exception) {
-            // best-effort cleanup, ignore if the device/adb doesn't support it or there's nothing to clean
         }
     }
 

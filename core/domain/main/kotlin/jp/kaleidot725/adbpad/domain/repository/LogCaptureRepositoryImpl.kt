@@ -30,13 +30,11 @@ class LogCaptureRepositoryImpl(
     @Volatile private var process: Process? = null
     private var readerJob: Job? = null
 
-    // Lines stream straight to this temp file; an in-memory list would grow unbounded.
     private var captureFile: File? = null
 
     @Volatile
     private var writtenLines: Long = 0
 
-    // Lines at the start of the capture file that the user cleared away mid-capture.
     @Volatile
     private var clearedLines: Long = 0
 
@@ -88,8 +86,6 @@ class LogCaptureRepositoryImpl(
                     println("Log capture stopped: ${e.message}")
                 } finally {
                     runCatching { writer?.close() }
-                    // However this ended (device gone, disk full, cancelled), logcat must not be
-                    // left running with nobody reading it.
                     started?.destroyForcibly()
                     if (process === started) process = null
                     _isCapturing.value = false
@@ -100,7 +96,6 @@ class LogCaptureRepositoryImpl(
     override suspend fun stopCapture() {
         process?.destroyForcibly()
         process = null
-        // Join so the temp file is flushed and closed before anything reads it back.
         readerJob?.cancelAndJoin()
         readerJob = null
         _isCapturing.value = false

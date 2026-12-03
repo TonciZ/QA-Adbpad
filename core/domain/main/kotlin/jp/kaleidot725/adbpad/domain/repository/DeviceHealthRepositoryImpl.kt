@@ -10,9 +10,6 @@ import kotlinx.coroutines.withTimeout
 class DeviceHealthRepositoryImpl(
     private val settingRepository: SettingRepository,
 ) : DeviceHealthRepository {
-    // ponytail: real adb binary, not the adam library - a hung device needs a real process
-    // we can kill on timeout, and `adb reboot` needs to reach the daemon below whatever
-    // is frozen at the UI layer.
     override suspend fun checkLiveness(device: Device): DeviceLiveness =
         withContext(Dispatchers.IO) {
             var process: Process? = null
@@ -35,7 +32,6 @@ class DeviceHealthRepositoryImpl(
             try {
                 AdbBinary.processBuilder(settingRepository, "-s", device.serial, "reboot").start()
             } catch (e: Exception) {
-                // best-effort - nothing more we can do if the process can't even start
             }
         }
     }

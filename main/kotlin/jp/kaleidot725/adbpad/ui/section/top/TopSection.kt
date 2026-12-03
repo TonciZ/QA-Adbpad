@@ -126,7 +126,6 @@ fun TopSection(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            // Left: Device Selector & Actions
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -200,14 +199,12 @@ fun TopSection(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Right: Device Control Commands
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val enabled = topState.selectedDevice != null
 
-                // Keeps this window above a mirrored screen; was the only useful item of the old menu bar.
                 TopSectionIconButton(
                     tooltip = Language.menuWindowAlwaysOnTop,
                     icon = if (isAlwaysOnTop) Lucide.Pin else Lucide.PinOff,

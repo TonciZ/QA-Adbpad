@@ -65,7 +65,6 @@ fun CommandOutput(
                 .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Header
         Text(
             text = Language.outputTerminalTitle,
             style = MaterialTheme.typography.titleMedium,
@@ -87,7 +86,6 @@ fun CommandOutput(
             )
         }
 
-        // Content
         if (executionHistory == null) {
             Text(
                 text = Language.outputTerminalPlaceholder,
@@ -97,7 +95,6 @@ fun CommandOutput(
             )
         } else {
             val scrollState = rememberScrollState()
-            // Follow the tail while a custom command is still printing.
             LaunchedEffect(scrollState.maxValue, isRunning) {
                 if (isRunning) scrollState.scrollTo(scrollState.maxValue)
             }
@@ -112,7 +109,6 @@ fun CommandOutput(
                             .padding(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    // Command
                     Text(
                         text = executionHistory.command,
                         style = MaterialTheme.typography.bodySmall,
@@ -120,7 +116,6 @@ fun CommandOutput(
                         color = MaterialTheme.colorScheme.primary,
                     )
 
-                    // Output
                     if (executionHistory.output.isNotEmpty()) {
                         Text(
                             text = highlightPrompts(executionHistory.output, MaterialTheme.colorScheme.primary),
@@ -143,7 +138,6 @@ private fun CustomCommandInput(
     onStop: () -> Unit,
 ) {
     var input by remember { mutableStateOf(TextFieldValue("")) }
-    // Position while stepping through history with the arrow keys; -1 = the user's own text.
     var historyIndex by remember { mutableStateOf(-1) }
     var historyMenuOpen by remember { mutableStateOf(false) }
 
@@ -179,8 +173,6 @@ private fun CustomCommandInput(
                         when {
                             event.type != KeyEventType.KeyDown -> false
 
-                            // Up/Down step through earlier commands, like a terminal - but only from
-                            // the edge lines, so the arrows still move inside a multi-line command.
                             event.key == Key.DirectionUp && onFirstLine && historyIndex < history.lastIndex -> {
                                 recall(historyIndex + 1)
                                 true
@@ -193,7 +185,6 @@ private fun CustomCommandInput(
 
                             !isEnter -> false
 
-                            // Shift+Enter: a new line, so several commands can be queued up.
                             event.isShiftPressed -> {
                                 input = input.insertAtCursor("\n")
                                 true
@@ -254,7 +245,6 @@ private fun TextFieldValue.insertAtCursor(insert: String): TextFieldValue {
     return copy(text = newText, selection = TextRange(selection.min + insert.length))
 }
 
-/** Colors the `$ adb ...` lines of a multi-command transcript like the first command line. */
 private fun highlightPrompts(
     output: String,
     promptColor: Color,

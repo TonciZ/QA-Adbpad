@@ -30,7 +30,6 @@ fun ScrcpyErrorDialog(
                 text = Language.scrcpyErrorTitle,
                 style = MaterialTheme.typography.titleMedium,
             )
-            // Selectable so a tester can copy the reason into a message.
             SelectionContainer {
                 Text(
                     text = message,

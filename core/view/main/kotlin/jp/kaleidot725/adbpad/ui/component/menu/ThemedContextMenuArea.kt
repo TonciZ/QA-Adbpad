@@ -13,7 +13,6 @@ fun ThemedContextMenuArea(
     items: () -> List<ContextMenuItem>,
     content: @Composable () -> Unit,
 ) {
-    // Create custom representation with Material 3 theme colors matching DropdownMenu
     val customRepresentation =
         DefaultContextMenuRepresentation(
             backgroundColor = MaterialTheme.colorScheme.surface,

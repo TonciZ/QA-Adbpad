@@ -18,7 +18,6 @@ data class LogState(
 ) : PulseState {
     val isFiltered: Boolean get() = search.isNotBlank() || minLevel != LogLevel.VERBOSE
 
-    // Unparsed lines (level == null) are always kept so headers/crash dumps don't vanish under a level filter.
     val visibleEntries: List<LogEntry> by lazy {
         if (!isFiltered) {
             entries
@@ -35,7 +34,6 @@ data class LogSaveDialogState(
     val directory: String,
     val totalLines: Long,
     val shownLines: Int,
-    // Offered only while a search or level filter is narrowing the view.
     val canSaveShownOnly: Boolean,
     val onlyShown: Boolean = false,
     val failed: Boolean = false,
