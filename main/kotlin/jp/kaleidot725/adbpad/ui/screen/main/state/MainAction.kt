@@ -24,6 +24,12 @@ sealed class MainAction : PulseAction {
 
     data object ToggleNavigationRail : MainAction()
 
+    data object ZoomIn : MainAction()
+
+    data object ZoomOut : MainAction()
+
+    data object ResetZoom : MainAction()
+
     data object Shutdown : MainAction()
 
     data object InstallUpdate : MainAction()

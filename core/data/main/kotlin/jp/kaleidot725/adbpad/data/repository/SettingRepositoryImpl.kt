@@ -127,7 +127,6 @@ class SettingRepositoryImpl : SettingRepository {
     override suspend fun getSavedWirelessDevices(): List<WirelessAdbTarget> {
         return withContext(Dispatchers.IO) {
             val setting = SettingFileCreator.load()
-            // Before the list existed only the last target was remembered - carry it over.
             val last = setting.lastWirelessAdbTarget
             return@withContext setting.savedWirelessDevices.ifEmpty { if (last.host.isBlank()) emptyList() else listOf(last) }
         }
@@ -154,6 +153,18 @@ class SettingRepositoryImpl : SettingRepository {
     override suspend fun getLogSaveDirectory(): String {
         return withContext(Dispatchers.IO) {
             return@withContext SettingFileCreator.load().logSaveDirectory
+        }
+    }
+
+    override suspend fun updateUiZoom(zoom: Float): Boolean {
+        return withContext(Dispatchers.IO) {
+            return@withContext SettingFileCreator.update { it.copy(uiZoom = zoom) }
+        }
+    }
+
+    override suspend fun getUiZoom(): Float {
+        return withContext(Dispatchers.IO) {
+            return@withContext SettingFileCreator.load().uiZoom
         }
     }
 }

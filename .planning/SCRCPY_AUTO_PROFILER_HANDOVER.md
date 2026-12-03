@@ -2,7 +2,7 @@
 
 Context: raw scrcpy freeze investigation done outside this codebase (separate session, `Projects/ADB/General`), against a Skyworth/Amlogic Android TV box (`192.168.1.227:5555`, Android 12). Goal: turn manual findings into an auto-profiler feature for adbpad's 3-tier (Low/Mid/High) scrcpy launcher, so users whose device fails all 3 presets can run a scan and get a working custom profile.
 
-Raw test log: `C:\Users\zizic\scrcpy-scripts\raw-scrcpy-testing\results.md` (full data, all combos tried).
+Raw test log: `~/scrcpy-scripts/raw-scrcpy-testing/results.md` (Windows machine, not synced) (full data, all combos tried).
 
 ## Root cause found
 

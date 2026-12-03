@@ -124,3 +124,15 @@ One guard for every instance: Koin hands each screen its own use case object.
 ponytail: on success the use case calls exitProcess(0) itself - this only runs
 when the download/launch actually failed.
 ```
+
+### `main/kotlin/jp/kaleidot725/adbpad/ui/screen/main/MainStateHolder.kt`
+
+```text
+Once per launch, quietly: no update, no network or a slow answer all just mean no banner.
+```
+
+```text
+On Windows and macOS a successful start ends the app from inside the use case, so
+coming back means it failed - or, on Linux, that the download page was opened and
+the banner stays as the way back to it.
+```

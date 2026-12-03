@@ -1,10 +1,4 @@
 {
   "exclude": [],
-  "counts": {
-    "core/data/main/kotlin/jp/kaleidot725/adbpad/data/local/SettingFileCreator.kt": 9,
-    "core/data/main/kotlin/jp/kaleidot725/adbpad/data/repository/SettingRepositoryImpl.kt": 1,
-    "main/kotlin/jp/kaleidot725/adbpad/ui/screen/main/MainScreen.kt": 5,
-    "main/kotlin/jp/kaleidot725/adbpad/ui/screen/main/MainStateHolder.kt": 11,
-    "main/kotlin/jp/kaleidot725/adbpad/ui/screen/main/state/MainState.kt": 3
-  }
+  "counts": {}
 }

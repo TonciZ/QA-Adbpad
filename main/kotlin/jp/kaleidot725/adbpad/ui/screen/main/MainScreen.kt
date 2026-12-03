@@ -34,9 +34,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowState
@@ -61,7 +69,6 @@ private fun createLightColorScheme(accentColor: AccentColor) =
         primary = accentColor.lightColor,
         onPrimary = UserColor.Light.ON_PRIMARY,
         primaryContainer = accentColor.lightColor.copy(alpha = 0.1f),
-        // Text on the tinted container: the accent itself is too close to its own tint.
         onPrimaryContainer = UserColor.Light.ON_SURFACE,
         inversePrimary = accentColor.lightColor.copy(alpha = 0.8f),
         secondary = UserColor.Light.SECONDARY,
@@ -164,46 +171,57 @@ fun MainScreen(
         },
         state = windowState,
         alwaysOnTop = state.isAlwaysOnTop,
+        onPreviewKeyEvent = { event ->
+            if (event.type != KeyEventType.KeyDown || !(event.isCtrlPressed || event.isMetaPressed)) return@Window false
+            val zoomAction =
+                when (event.key) {
+                    Key.Plus, Key.Equals, Key.NumPadAdd -> MainAction.ZoomIn
+                    Key.Minus, Key.NumPadSubtract -> MainAction.ZoomOut
+                    Key.Zero, Key.NumPad0 -> MainAction.ResetZoom
+                    else -> null
+                }
+            zoomAction?.let(onAction)
+            zoomAction != null
+        },
     ) {
         DisposableEffect(Unit) { onDispose { onAction(MainAction.SaveSetting(this@Window.getWindowSize())) } }
-        MaterialTheme(
-            colorScheme =
-                if (state.isDark == true) {
-                    createDarkColorScheme(state.accentColor)
-                } else {
-                    createLightColorScheme(state.accentColor)
-                },
-        ) {
-            // Compose's default scrollbar is black at 12% - invisible on the dark theme and barely
-            // there on the light one. onSurface at 50% gives 3:1 or more in both.
-            val scrollbarStyle =
-                defaultScrollbarStyle().copy(
-                    unhoverColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                    hoverColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
-                )
-            // Material's default highlight (primary at 40%) leaves selected text under 4.5:1 with
-            // the mono accent on the dark theme; 20% keeps it readable in every accent.
-            val selectionColors =
-                TextSelectionColors(
-                    handleColor = MaterialTheme.colorScheme.primary,
-                    backgroundColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-                )
-            CompositionLocalProvider(
-                LocalScrollbarStyle provides scrollbarStyle,
-                LocalTextSelectionColors provides selectionColors,
+        val baseDensity = LocalDensity.current
+        CompositionLocalProvider(LocalDensity provides Density(baseDensity.density * state.zoom, baseDensity.fontScale)) {
+            MaterialTheme(
+                colorScheme =
+                    if (state.isDark == true) {
+                        createDarkColorScheme(state.accentColor)
+                    } else {
+                        createLightColorScheme(state.accentColor)
+                    },
             ) {
-                App(
-                    state = state,
-                    onMainAction = onAction,
-                    topContent = topContent,
-                    commandContent = commandContent,
-                    textCommandContent = textCommandContent,
-                    screenshotContent = screenshotContent,
-                    appContent = appContent,
-                    logContent = logContent,
-                    settingContent = settingContent,
-                    deviceSettingsContent = deviceSettingsContent,
-                )
+                val scrollbarStyle =
+                    defaultScrollbarStyle().copy(
+                        unhoverColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                        hoverColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
+                    )
+                val selectionColors =
+                    TextSelectionColors(
+                        handleColor = MaterialTheme.colorScheme.primary,
+                        backgroundColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                    )
+                CompositionLocalProvider(
+                    LocalScrollbarStyle provides scrollbarStyle,
+                    LocalTextSelectionColors provides selectionColors,
+                ) {
+                    App(
+                        state = state,
+                        onMainAction = onAction,
+                        topContent = topContent,
+                        commandContent = commandContent,
+                        textCommandContent = textCommandContent,
+                        screenshotContent = screenshotContent,
+                        appContent = appContent,
+                        logContent = logContent,
+                        settingContent = settingContent,
+                        deviceSettingsContent = deviceSettingsContent,
+                    )
+                }
             }
         }
     }

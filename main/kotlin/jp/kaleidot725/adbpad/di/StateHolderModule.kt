@@ -120,6 +120,7 @@ val stateHolderModule =
                 shutdownAppUseCase = get(),
                 checkForUpdateUseCase = get(),
                 downloadAndInstallUpdateUseCase = get(),
+                settingRepository = get(),
             )
         }
     }

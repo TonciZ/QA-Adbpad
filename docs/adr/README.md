@@ -6,3 +6,4 @@
 - [0004. Trust what the device reports, not the command result](0004-device-state-from-device.md)
 - [0005. Choose safe file names and folders people can find](0005-files-and-folders.md)
 - [0006. Keep measured contrast and reachable controls](0006-readable-interface.md)
+- [0007. Never lose settings saved in the shared file](0007-one-settings-file.md)

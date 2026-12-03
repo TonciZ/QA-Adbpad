@@ -1,12 +1,19 @@
-# ADBpad Fork — Feature Plan
+# ADBpad Fork - Feature Plan
+
+## TODO (done in 1.8.0)
+
+- [x] Favorites: replace the heart icon with the Pin icon
+- [x] Tabs: make them smaller and tighter so there is no horizontal scroll
+- [x] Put Favorites in the first spot of the tab list
+- [x] Pre-pin a few commonly used items on fresh install so first-time users don't see an empty Favorites list (fresh install only, never re-add after the user unpins)
 
 Fork: `https://github.com/TonciZ/adbpad`
-Local: `D:\Documents\ClaudeCode\Projects\adbpad`
+Local: `~/Claude/Code/Projects/ADB/adbpad`
 Base: `https://github.com/kaleidot725/adbpad` v3.9.0
 
 ## Feature 1: Fix Android TV Screenshot
 
-**Problem:** Screenshot hangs infinitely on Android TV devices. The `cmd uimode night yes/no` shell command (used by Both/Dark/Light modes) likely blocks forever on TV — TV doesn't support UiMode night toggle. `ScreenCaptureRequest` may also hang on some TV firmware.
+**Problem:** Screenshot hangs infinitely on Android TV devices. The `cmd uimode night yes/no` shell command (used by Both/Dark/Light modes) likely blocks forever on TV - TV doesn't support UiMode night toggle. `ScreenCaptureRequest` may also hang on some TV firmware.
 
 **Root cause location:** `ScreenshotCommandRepositoryImpl.kt` lines 107-155 (theme commands) and line 165 (`ScreenCaptureRequest`).
 
@@ -19,7 +26,7 @@ Base: `https://github.com/kaleidot725/adbpad` v3.9.0
 
 **Files:**
 
-- `core/domain/main/kotlin/.../repository/ScreenshotCommandRepositoryImpl.kt` — add timeouts + fallback
+- `core/domain/main/kotlin/.../repository/ScreenshotCommandRepositoryImpl.kt` - add timeouts + fallback
 
 **Verification:** Build, run against Android TV. "Current" mode should succeed. Theme modes should fail gracefully (not hang).
 
@@ -29,7 +36,7 @@ Base: `https://github.com/kaleidot725/adbpad` v3.9.0
 
 **Renamed:** "Wireless ADB" (not "Connect WiFi")
 
-**What:** UI to pair and connect ADB over WiFi. No shell subprocess — adam library has `ConnectDeviceRequest(host, port)`, `PairDeviceRequest(host, port, code)`, `DisconnectDeviceRequest(host, port)`.
+**What:** UI to pair and connect ADB over WiFi. No shell subprocess - adam library has `ConnectDeviceRequest(host, port)`, `PairDeviceRequest(host, port, code)`, `DisconnectDeviceRequest(host, port)`.
 
 **Architecture (follows existing patterns):**
 
@@ -45,7 +52,7 @@ Base: `https://github.com/kaleidot725/adbpad` v3.9.0
 ### UI layer (`main`)
 
 - Add "Wireless ADB" button in `TopSection.kt` (next to Scrcpy button)
-- New `WirelessAdbDialog.kt` — dialog with:
+- New `WirelessAdbDialog.kt` - dialog with:
   - IP address text field
   - Port text field (default 5555 for connect, 5-digit for pair)
   - Pairing code field (shown in pair mode)
@@ -56,12 +63,12 @@ Base: `https://github.com/kaleidot725/adbpad` v3.9.0
 
 ### DI (`main/di/`)
 
-- `repositoryModule` — add `DeviceConnectionRepository` binding
-- `domainModule` — add use case factories
+- `repositoryModule` - add `DeviceConnectionRepository` binding
+- `domainModule` - add use case factories
 
 ### Strings
 
-- `Language` / `EnglishResources` — add wireless ADB strings
+- `Language` / `EnglishResources` - add wireless ADB strings
 
 **Files:**
 
@@ -71,10 +78,10 @@ Base: `https://github.com/kaleidot725/adbpad` v3.9.0
 - New: `core/domain/main/kotlin/.../usecase/device/PairDeviceUseCase.kt`
 - New: `core/domain/main/kotlin/.../usecase/device/DisconnectDeviceUseCase.kt`
 - New: `main/kotlin/.../ui/section/top/component/WirelessAdbDialog.kt`
-- Edit: `main/kotlin/.../ui/section/top/state/TopAction.kt` — add actions
-- Edit: `main/kotlin/.../ui/section/top/state/TopState.kt` — add dialog state
-- Edit: `main/kotlin/.../ui/section/top/TopStateHolder.kt` — handle actions
-- Edit: `main/kotlin/.../ui/section/top/TopSection.kt` — add button + dialog
+- Edit: `main/kotlin/.../ui/section/top/state/TopAction.kt` - add actions
+- Edit: `main/kotlin/.../ui/section/top/state/TopState.kt` - add dialog state
+- Edit: `main/kotlin/.../ui/section/top/TopStateHolder.kt` - handle actions
+- Edit: `main/kotlin/.../ui/section/top/TopSection.kt` - add button + dialog
 - Edit: `main/kotlin/.../di/RepositoryModule.kt`
 - Edit: `main/kotlin/.../di/DomainModule.kt`
 - Edit: `core/domain/main/kotlin/.../model/language/Language.kt`
@@ -92,12 +99,12 @@ Base: `https://github.com/kaleidot725/adbpad` v3.9.0
 
 Each group defines:
 
-- `title: String` — display name (e.g., "Wi-Fi")
-- `queryCommand: String` — shell command to read current state (e.g., `settings get global wifi_on`)
-- `parseState: (String) -> Boolean` — parse query output to on/off
-- `onCommand: NormalCommand` — command to turn ON
-- `offCommand: NormalCommand` — command to turn OFF
-- `isOn: Boolean?` — current state (null = unknown/querying)
+- `title: String` - display name (e.g., "Wi-Fi")
+- `queryCommand: String` - shell command to read current state (e.g., `settings get global wifi_on`)
+- `parseState: (String) -> Boolean` - parse query output to on/off
+- `onCommand: NormalCommand` - command to turn ON
+- `offCommand: NormalCommand` - command to turn OFF
+- `isOn: Boolean?` - current state (null = unknown/querying)
 - `category: NormalCommandCategory`
 
 ### Toggle pairs to define:
@@ -110,7 +117,7 @@ Each group defines:
 | Sleep Mode Off   | `settings get global stay_on_while_plugged_in`                      | != "0"                     |
 | Dark Theme       | `cmd uimode night`                                                  | contains "Night mode: yes" |
 | Wi-Fi            | `settings get global wifi_on`                                       | "1"                        |
-| Mobile Data      | `svc data` (no clean query — use `settings get global mobile_data`) | "1"                        |
+| Mobile Data      | `svc data` (no clean query - use `settings get global mobile_data`) | "1"                        |
 | Airplane Mode    | `settings get global airplane_mode_on`                              | "1"                        |
 | Bluetooth        | `settings get global bluetooth_on`                                  | "1"                        |
 | Location         | `settings get secure location_mode`                                 | != "0"                     |
@@ -121,7 +128,7 @@ Each group defines:
 | Data Saver       | `cmd netpolicy get restrict-background`                             | contains "enabled"         |
 | Doze Mode        | `dumpsys deviceidle enabled`                                        | contains "1"               |
 
-Non-toggle commands (font scale, screen rotation, timezone, navigation type) stay as-is — they're multi-option selectors, not toggles.
+Non-toggle commands (font scale, screen rotation, timezone, navigation type) stay as-is - they're multi-option selectors, not toggles.
 
 ### State query flow:
 
@@ -131,10 +138,10 @@ Non-toggle commands (font scale, screen rotation, timezone, navigation type) sta
 
 ### UI change:
 
-- `CommandItemCard.kt` / `CommandItemList.kt` — detect toggle vs. non-toggle
+- `CommandItemCard.kt` / `CommandItemList.kt` - detect toggle vs. non-toggle
   - Toggle: show `Switch` + title (no separate "Execute" button)
   - Non-toggle: keep existing "Execute" button
-- `CommandStateHolder.kt` — add `queryDeviceStates(device)` called on device change, `refreshToggleState(toggle)` after execution
+- `CommandStateHolder.kt` - add `queryDeviceStates(device)` called on device change, `refreshToggleState(toggle)` after execution
 
 **Files:**
 
@@ -142,11 +149,11 @@ Non-toggle commands (font scale, screen rotation, timezone, navigation type) sta
 - New: `core/domain/main/kotlin/.../repository/DeviceStateRepository.kt` (interface)
 - New: `core/domain/main/kotlin/.../repository/DeviceStateRepositoryImpl.kt`
 - New: `core/domain/main/kotlin/.../usecase/command/QueryDeviceStatesUseCase.kt`
-- Edit: `core/domain/main/kotlin/.../repository/NormalCommandRepositoryImpl.kt` — return grouped
-- Edit: `main/kotlin/.../ui/screen/command/CommandStateHolder.kt` — state query logic
-- Edit: `main/kotlin/.../ui/screen/command/state/CommandState.kt` — add toggle states
-- Edit: `main/kotlin/.../ui/screen/command/component/CommandItemCard.kt` — toggle switch UI
-- Edit: `main/kotlin/.../ui/screen/command/component/CommandItemList.kt` — toggle switch UI
+- Edit: `core/domain/main/kotlin/.../repository/NormalCommandRepositoryImpl.kt` - return grouped
+- Edit: `main/kotlin/.../ui/screen/command/CommandStateHolder.kt` - state query logic
+- Edit: `main/kotlin/.../ui/screen/command/state/CommandState.kt` - add toggle states
+- Edit: `main/kotlin/.../ui/screen/command/component/CommandItemCard.kt` - toggle switch UI
+- Edit: `main/kotlin/.../ui/screen/command/component/CommandItemList.kt` - toggle switch UI
 - Edit: `main/kotlin/.../di/RepositoryModule.kt`
 - Edit: `main/kotlin/.../di/DomainModule.kt`
 
@@ -162,8 +169,8 @@ Non-toggle commands (font scale, screen rotation, timezone, navigation type) sta
 
 - New `LogCaptureRepository` interface:
   - `fun startCapture(device: Device, filter: String = "")`
-  - `fun stopCapture(): File` — stops and returns saved file
-  - `fun getLogFlow(): Flow<List<String>>` — live log lines
+  - `fun stopCapture(): File` - stops and returns saved file
+  - `fun getLogFlow(): Flow<List<String>>` - live log lines
   - `val isCapturing: StateFlow<Boolean>`
 - Impl uses adam's `ChanneledShellCommandRequest("logcat")` or `ShellCommandRequest` in a streaming loop
 
@@ -184,7 +191,7 @@ Non-toggle commands (font scale, screen rotation, timezone, navigation type) sta
 
 **Files:**
 
-- New: `core/domain/main/kotlin/.../model/MainCategory.kt` — add `Log`
+- New: `core/domain/main/kotlin/.../model/MainCategory.kt` - add `Log`
 - New: `core/domain/main/kotlin/.../repository/LogCaptureRepository.kt` (interface)
 - New: `core/domain/main/kotlin/.../repository/LogCaptureRepositoryImpl.kt`
 - New: `core/domain/main/kotlin/.../usecase/log/StartLogCaptureUseCase.kt`
@@ -195,23 +202,23 @@ Non-toggle commands (font scale, screen rotation, timezone, navigation type) sta
 - New: `main/kotlin/.../ui/screen/log/state/LogState.kt`
 - New: `main/kotlin/.../ui/screen/log/state/LogAction.kt`
 - New: `main/kotlin/.../ui/screen/log/state/LogSideEffect.kt`
-- Edit: `core/domain/main/kotlin/.../model/MainCategory.kt` — add `Log`
-- Edit: `core/view/main/kotlin/.../component/rail/NavigationRail.kt` — add Log entry
-- Edit: `main/kotlin/.../ui/screen/main/MainScreen.kt` — add logContent slot + CategoryContentLayer
-- Edit: `main/kotlin/.../ui/screen/main/MainStateHolder.kt` — create LogStateHolder
+- Edit: `core/domain/main/kotlin/.../model/MainCategory.kt` - add `Log`
+- Edit: `core/view/main/kotlin/.../component/rail/NavigationRail.kt` - add Log entry
+- Edit: `main/kotlin/.../ui/screen/main/MainScreen.kt` - add logContent slot + CategoryContentLayer
+- Edit: `main/kotlin/.../ui/screen/main/MainStateHolder.kt` - create LogStateHolder
 - Edit: `main/kotlin/.../di/RepositoryModule.kt`
 - Edit: `main/kotlin/.../di/DomainModule.kt`
 - Edit: `main/kotlin/.../di/StateHolderModule.kt`
-- Edit: Language/EnglishResources — log strings
+- Edit: Language/EnglishResources - log strings
 
 ---
 
 ## Execution Order
 
-1. **Feature 1** (Screenshot fix) — smallest, unblocks Android TV usage
-2. **Feature 2** (Wireless ADB) — standalone, no dependencies on other features
-3. **Feature 4** (Log Capture) — new screen, independent
-4. **Feature 3** (Toggle Commands) — biggest refactor, touches existing command system
+1. **Feature 1** (Screenshot fix) - smallest, unblocks Android TV usage
+2. **Feature 2** (Wireless ADB) - standalone, no dependencies on other features
+3. **Feature 4** (Log Capture) - new screen, independent
+4. **Feature 3** (Toggle Commands) - biggest refactor, touches existing command system
 
 Each feature: implement → compile check → commit.
 Final: build distributable, test on devices.

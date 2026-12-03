@@ -16,13 +16,11 @@ data class MainState(
     val category: MainCategory = MainCategory.Command,
     val selectedDevice: Device? = null,
     val isAlwaysOnTop: Boolean = false,
-    // Open by default: icons alone do not tell a first-time user what each section is.
     val isNavigationRailCollapsed: Boolean = false,
     val accentColor: AccentColor = AccentColor.BLUE,
-    // Found by the check at launch; null when up to date, offline, or dismissed for this run.
+    val zoom: Float = 1f,
     val availableUpdate: UpdateInfo? = null,
     val isInstallingUpdate: Boolean = false,
     val updateFailed: Boolean = false,
-    // The previous run started the Windows installer and it did not finish (e.g. permission refused).
     val lastInstallFailed: Boolean = false,
 ) : PulseState

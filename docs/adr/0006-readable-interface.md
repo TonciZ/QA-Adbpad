@@ -96,3 +96,25 @@ The tinted fill alone is far below 3:1 against the sidebar.
 The dot is the only status indicator here, so each colour keeps at least 3:1 against the
 toolbar in its theme (WCAG 1.4.11). The bright set used on dark fails on a light toolbar.
 ```
+
+### `main/kotlin/jp/kaleidot725/adbpad/ui/screen/main/MainScreen.kt`
+
+```text
+Text on the tinted container: the accent itself is too close to its own tint.
+```
+
+```text
+Compose's default scrollbar is black at 12% - invisible on the dark theme and barely
+there on the light one. onSurface at 50% gives 3:1 or more in both.
+```
+
+```text
+Material's default highlight (primary at 40%) leaves selected text under 4.5:1 with
+the mono accent on the dark theme; 20% keeps it readable in every accent.
+```
+
+### `main/kotlin/jp/kaleidot725/adbpad/ui/screen/main/state/MainState.kt`
+
+```text
+Open by default: icons alone do not tell a first-time user what each section is.
+```

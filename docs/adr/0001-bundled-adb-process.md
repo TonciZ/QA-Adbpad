@@ -191,3 +191,16 @@ for every line froze the UI, so lines are buffered and published a few times a s
 ```text
 Unparsed lines (level == null) are always kept so headers/crash dumps don't vanish under a level filter.
 ```
+
+### `main/kotlin/jp/kaleidot725/adbpad/ui/screen/main/MainStateHolder.kt`
+
+```text
+Runs at launch and after every settings save. An older check still sitting in its retry
+delay must not finish later and overwrite the newer result.
+```
+
+```text
+ponytail: starting adb can fail once while another adb version (Android Studio,
+an older install) is shutting its server down to make room - retry before
+bothering the user with an error dialog.
+```

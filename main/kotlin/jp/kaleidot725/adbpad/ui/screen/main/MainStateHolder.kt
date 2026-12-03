@@ -4,6 +4,7 @@ import jp.kaleidot725.adbpad.domain.model.MainCategory
 import jp.kaleidot725.adbpad.domain.model.device.Device
 import jp.kaleidot725.adbpad.domain.model.language.Language
 import jp.kaleidot725.adbpad.domain.model.setting.WindowSize
+import jp.kaleidot725.adbpad.domain.repository.SettingRepository
 import jp.kaleidot725.adbpad.domain.usecase.adb.StartAdbUseCase
 import jp.kaleidot725.adbpad.domain.usecase.app.ShutdownAppUseCase
 import jp.kaleidot725.adbpad.domain.usecase.appearance.GetAccentColorUseCase
@@ -37,6 +38,7 @@ class MainStateHolder(
     private val shutdownAppUseCase: ShutdownAppUseCase,
     private val checkForUpdateUseCase: CheckForUpdateUseCase,
     private val downloadAndInstallUpdateUseCase: DownloadAndInstallUpdateUseCase,
+    private val settingRepository: SettingRepository,
 ) : PulseStore<MainState, MainAction, MainSideEffect, AppBroadCast, AppUnicast>(initialUiState = MainState()) {
     override fun onSetup() {
         restoreWindowSize()
@@ -55,6 +57,9 @@ class MainStateHolder(
             is MainAction.ClickCategory -> clickCategory(uiAction.category)
             is MainAction.ToggleAlwaysOnTop -> toggleAlwaysOnTop()
             is MainAction.ToggleNavigationRail -> toggleNavigationRail()
+            is MainAction.ZoomIn -> setZoom(ZOOM_LEVELS.firstOrNull { it > currentState.zoom + 0.001f } ?: ZOOM_LEVELS.last())
+            is MainAction.ZoomOut -> setZoom(ZOOM_LEVELS.lastOrNull { it < currentState.zoom - 0.001f } ?: ZOOM_LEVELS.first())
+            is MainAction.ResetZoom -> setZoom(1f)
             is MainAction.Shutdown -> shutdown()
             is MainAction.InstallUpdate -> installUpdate()
             is MainAction.DismissUpdate -> update { copy(availableUpdate = null, updateFailed = false, lastInstallFailed = false) }
@@ -73,7 +78,6 @@ class MainStateHolder(
         }
     }
 
-    // Once per launch, quietly: no update, no network or a slow answer all just mean no banner.
     private fun checkForUpdate() {
         coroutineScope.launch {
             val exitCode = downloadAndInstallUpdateUseCase.consumeLastInstallerExitCode()
@@ -88,9 +92,6 @@ class MainStateHolder(
         if (currentState.isInstallingUpdate) return
         update { copy(isInstallingUpdate = true, updateFailed = false, lastInstallFailed = false) }
         coroutineScope.launch {
-            // On Windows and macOS a successful start ends the app from inside the use case, so
-            // coming back means it failed - or, on Linux, that the download page was opened and
-            // the banner stays as the way back to it.
             var started = false
             try {
                 started = downloadAndInstallUpdateUseCase(available)
@@ -102,6 +103,12 @@ class MainStateHolder(
 
     private fun toggleNavigationRail() {
         update { copy(isNavigationRailCollapsed = !isNavigationRailCollapsed) }
+    }
+
+    private fun setZoom(zoom: Float) {
+        if (zoom == currentState.zoom) return
+        update { copy(zoom = zoom) }
+        coroutineScope.launch { settingRepository.updateUiZoom(zoom) }
     }
 
     private fun saveSetting(windowSize: WindowSize) {
@@ -127,10 +134,8 @@ class MainStateHolder(
     }
 
     private fun shutdown() {
-        // Terminate all running Scrcpy processes before app shutdown
         shutdownAppUseCase()
 
-        // Cancel any ongoing coroutines
         themeFlowJob?.cancel()
     }
 
@@ -139,6 +144,8 @@ class MainStateHolder(
     private companion object {
         const val START_ADB_RETRIES = 2
         const val START_ADB_RETRY_DELAY_MS = 1_500L
+
+        val ZOOM_LEVELS = listOf(0.5f, 0.67f, 0.75f, 0.8f, 0.9f, 1f, 1.1f, 1.25f, 1.5f, 1.75f, 2f, 2.5f, 3f)
     }
 
     private fun startSyncDarkMode() {
@@ -158,21 +165,17 @@ class MainStateHolder(
     private fun restoreWindowSize() {
         coroutineScope.launch {
             val size = getWindowSizeUseCase()
-            update { copy(size = size) }
+            val zoom = settingRepository.getUiZoom().coerceIn(ZOOM_LEVELS.first(), ZOOM_LEVELS.last())
+            update { copy(size = size, zoom = zoom) }
         }
     }
 
     private var adbCheckJob: Job? = null
 
-    // Runs at launch and after every settings save. An older check still sitting in its retry
-    // delay must not finish later and overwrite the newer result.
     private fun checkAdbServer() {
         adbCheckJob?.cancel()
         adbCheckJob =
             coroutineScope.launch {
-                // ponytail: starting adb can fail once while another adb version (Android Studio,
-                // an older install) is shutting its server down to make room - retry before
-                // bothering the user with an error dialog.
                 var started = startAdbUseCase()
                 repeat(START_ADB_RETRIES) {
                     if (!started) {

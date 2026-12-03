@@ -19,17 +19,10 @@ import java.nio.file.StandardCopyOption
 object SettingFileCreator {
     private const val FILE_NAME = "config.json"
 
-    // ponytail: without this, one unknown key (config saved by a newer version) makes load()
-    // fall back to an all-default Setting, i.e. every saved path and preference is "forgotten".
     private val json = Json { ignoreUnknownKeys = true }
 
     private val lock = Any()
 
-    /**
-     * Changes one part of the settings. Every feature shares this one file, so the
-     * read-change-write has to be a single step or two features saving at the same moment
-     * would silently undo each other.
-     */
     fun update(change: (Setting) -> Setting): Boolean = synchronized(lock) { save(change(load())) }
 
     fun save(setting: Setting): Boolean =
@@ -37,8 +30,6 @@ object SettingFileCreator {
             try {
                 FilePathUtil.createDir()
                 val target = FilePathUtil.getFilePath(FILE_NAME)
-                // Write next to the file and swap it in, so a reader (or a crash) never sees a
-                // half-written config - that would be read back as "all defaults".
                 val temp = File(target.parentFile, "$FILE_NAME.tmp")
                 temp.writeText(Json.encodeToString(setting))
                 try {
@@ -75,5 +66,6 @@ object SettingFileCreator {
         val savedWirelessDevices: List<WirelessAdbTarget> = emptyList(),
         val customCommandHistory: List<String> = emptyList(),
         val logSaveDirectory: String = "",
+        val uiZoom: Float = 1f,
     )
 }

@@ -53,4 +53,8 @@ interface SettingRepository {
     suspend fun updateLogSaveDirectory(directory: String): Boolean
 
     suspend fun getLogSaveDirectory(): String
+
+    suspend fun updateUiZoom(zoom: Float): Boolean
+
+    suspend fun getUiZoom(): Float
 }
