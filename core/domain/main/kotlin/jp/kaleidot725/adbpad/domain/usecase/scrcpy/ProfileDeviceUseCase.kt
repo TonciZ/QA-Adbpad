@@ -13,11 +13,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.TimeUnit
 
-// ponytail: root-caused on a real Amlogic Android TV box (see .planning/SCRCPY_AUTO_PROFILER_HANDOVER.md) -
-// vendor hw h264 encoders can freeze the device on connect unless the connection is paced, and some
-// SoCs cap out at a lower bitrate than the fixed tiers assume. This scans a misbehaving device once and
-// derives a working custom profile (encoder + bitrate ceiling + settle delay) instead of asking the user
-// to hand-tune scrcpy flags.
 class ProfileDeviceUseCase(
     private val settingRepository: SettingRepository,
     private val deviceSettingsRepository: DeviceSettingsRepository,
@@ -62,14 +57,8 @@ class ProfileDeviceUseCase(
                     break
                 }
             }
-            // ponytail: back off one notch from the highest surviving step for margin -
-            // "just barely worked once" isn't the same as "reliably works".
             val safeBitRate = bitRateSteps[if (highestPassingIndex > 0) highestPassingIndex - 1 else 0]
 
-            // ponytail: the bug this profiler exists for showed up specifically on a *second*
-            // connect right after closing the first (see .planning handover) - a single successful
-            // probe doesn't prove that. Do one more automated close-then-reopen cycle at the
-            // chosen settings before trusting the profile.
             onProgress("Confirming reconnect (close & reopen) at $encoder, ${safeBitRate / 1_000_000}Mbps...")
             if (!probe(scrcpyPath, device.serial, encoder, safeBitRate, PROBE_FPS, SETTLE_DELAY_MS)) {
                 onProgress("Reconnect failed at $encoder, ${safeBitRate / 1_000_000}Mbps - device may need manual tuning")
@@ -170,16 +159,12 @@ class ProfileDeviceUseCase(
             val process = AdbBinary.processBuilder(settingRepository, "-s", serial, "shell", "echo", "warmup").start()
             process.waitFor(3, TimeUnit.SECONDS)
         } catch (_: Exception) {
-            // best-effort readiness ping, proceed regardless
         }
         delay(READINESS_SETTLE_MS)
     }
 
     private suspend fun killStaleScrcpyServer(serial: String) {
         runAdbBestEffort(serial, "shell", "pkill", "-f", "app_process.*scrcpy")
-        // ponytail: a killed scrcpy session can leave its adb reverse/forward tunnel bound to
-        // a dead local port, wedging the next session's control channel while video keeps
-        // streaming - confirmed to freeze plain native scrcpy too, not just through this app.
         runAdbBestEffort(serial, "reverse", "--remove-all")
         runAdbBestEffort(serial, "forward", "--remove-all")
     }
@@ -192,14 +177,10 @@ class ProfileDeviceUseCase(
             val process = AdbBinary.processBuilder(settingRepository, "-s", serial, *args).start()
             if (!process.waitFor(3, TimeUnit.SECONDS)) process.destroyForcibly()
         } catch (_: Exception) {
-            // best-effort cleanup
         }
     }
 
     companion object {
-        // ponytail: real `scrcpy --list-encoders` output has no quotes around the encoder name
-        // and trailing tags like "[vendor]" or "(alias for ...)" - confirmed against a real
-        // Amlogic TV box, format assumed from docs alone was wrong (always matched zero lines).
         private val ENCODER_LINE_REGEX = Regex("""--video-codec=h264 --video-encoder=(\S+)\s+\((hw|sw)\)""")
         private const val INITIAL_BIT_RATE = 2_000_000
         private val BIT_RATE_RAMP = listOf(4_000_000, 6_000_000, 8_000_000, 12_000_000)

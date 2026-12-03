@@ -25,8 +25,8 @@ fun CommandLayoutToggle(
         Icon(
             imageVector =
                 when (layoutMode) {
-                    CommandLayoutMode.CARD -> Icons.Default.ViewList // Show list icon when in card mode
-                    CommandLayoutMode.LIST -> Icons.Default.GridView // Show grid icon when in list mode
+                    CommandLayoutMode.CARD -> Icons.Default.ViewList
+                    CommandLayoutMode.LIST -> Icons.Default.GridView
                 },
             contentDescription =
                 when (layoutMode) {

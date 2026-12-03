@@ -71,10 +71,6 @@ fun DeviceSelector(
     }
 }
 
-/**
- * Custom name on top with the serial (IP:port for wireless devices) underneath in a smaller font.
- * Falls back to a single serial line when the device has no custom name.
- */
 @Composable
 fun DeviceLabel(
     device: Device,
@@ -88,7 +84,6 @@ fun DeviceLabel(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        // A device adb lists but cannot use yet: say what to do instead of leaving a dead entry.
         val hint =
             when (device.state) {
                 DeviceState.UNAUTHORIZED, DeviceState.AUTHORIZING -> Language.deviceHintUnauthorized

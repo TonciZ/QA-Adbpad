@@ -52,7 +52,6 @@ fun <T> EnumDropDown(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Invisible clickable overlay
         Box(
             modifier =
                 Modifier

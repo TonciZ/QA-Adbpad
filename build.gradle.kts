@@ -18,14 +18,8 @@ plugins {
 
 group = "jp.kaleidot725"
 
-// Bundled adb + scrcpy: both come from the official scrcpy release for the OS being built, which
-// ships an adb that matches it. They are installed with the app and used whenever Settings has
-// no custom path, so a new app release is also how the tools get updated.
-// To update: bump the version and paste the checksums from SHA256SUMS.txt on
-// https://github.com/Genymobile/scrcpy/releases
 val bundledScrcpyVersion = "4.1"
 
-// Compose resource folder for the OS -> scrcpy release asset and its SHA-256.
 val bundledScrcpyAssets =
     mapOf(
         "windows-x64" to ("scrcpy-win64-v$bundledScrcpyVersion.zip" to "5b12172b3264b2889f4583ee64752ce832e29bc8b1089dca81093459697165db"),
@@ -73,8 +67,6 @@ val prepareBundledTools by tasks.registering {
                 else -> "linux"
             }
         val arch = if (System.getProperty("os.arch") in setOf("aarch64", "arm64")) "arm64" else "x64"
-        // No scrcpy release for this OS/CPU: the folder stays empty and the app falls back to
-        // the paths in Settings or to `adb` on the PATH.
         val (assetName, sha256) = assets["$os-$arch"] ?: return@doLast
 
         val archive = downloadsDir.get().asFile.resolve(assetName)
@@ -87,7 +79,6 @@ val prepareBundledTools by tasks.registering {
         val actual = checksum(archive)
         check(actual == sha256) { "Checksum mismatch for $assetName: expected $sha256 but got $actual" }
 
-        // Compose merges <root>/<os>-<arch>/** into the installed app's resources folder.
         val toolsDir = root.resolve("$os-$arch/tools")
         toolsDir.mkdirs()
         if (assetName.endsWith(".zip")) {
@@ -99,14 +90,12 @@ val prepareBundledTools by tasks.registering {
                 }
             }
         } else {
-            // tar keeps the executable bits on adb and scrcpy, which a plain Java copy would drop.
             val tar =
                 ProcessBuilder("tar", "-xzf", archive.absolutePath, "--strip-components=1", "-C", toolsDir.absolutePath)
                     .inheritIO()
                     .start()
             check(tar.waitFor() == 0) { "Could not extract $assetName" }
         }
-        // Launcher scripts and the man page are for using scrcpy by hand; nothing here needs them.
         listOf("scrcpy-noconsole.vbs", "open_a_terminal_here.bat", "scrcpy.1").forEach { toolsDir.resolve(it).delete() }
     }
 }
@@ -173,16 +162,7 @@ compose.desktop {
 
             modules("jdk.management")
             modules("jdk.unsupported")
-            // ponytail: on Windows machines with an accessibility/screen-reader flag enabled
-            // (Ease of Access), AWT tries to load com.sun.java.accessibility.AccessBridge at
-            // Toolkit init - if this module is missing from the packaged runtime, that throws
-            // an uncaught AWTError and the whole process dies before any window appears,
-            // surfacing as jpackage's generic "Failed to launch JVM" dialog.
             modules("jdk.accessibility")
-            // Check for Updates uses java.net.http.HttpClient - missing from the module list,
-            // HttpClient.newHttpClient() throws NoClassDefFoundError (an Error, uncaught by any
-            // `catch (Exception ...)`), silently killing the check coroutine before it can ever
-            // reset the "checking..." UI state, so the button spins forever.
             modules("java.net.http")
 
             targetFormats(
@@ -211,7 +191,6 @@ compose.desktop {
             }
 
             linux {
-                // jpackage wants a PNG on Linux; the .ico made the .deb build fall back to a default icon.
                 iconFile.set(project.file("main/resources/icon.png"))
             }
         }
@@ -222,7 +201,6 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
-// Compose copies appResourcesRootDir in these tasks (one for `run`, one per packaged build type).
 tasks.matching { it.name.startsWith("prepareAppResources") }.configureEach {
     dependsOn(prepareBundledTools)
 }
@@ -231,11 +209,9 @@ subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
     repositories {
-        // Required to download KtLint
         mavenCentral()
     }
 
-    // Optionally configure plugin
     configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
         debug.set(true)
     }
@@ -252,7 +228,6 @@ configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
     }
 }
 
-// build.gradle.kts
 tasks.register<ComposeHotRun>("runHot") {
     mainClass = "jp.kaleidot725.adbpad.MainKt"
 }

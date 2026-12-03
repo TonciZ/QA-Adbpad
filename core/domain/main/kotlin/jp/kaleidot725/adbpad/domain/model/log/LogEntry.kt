@@ -20,11 +20,6 @@ enum class LogLevel(
     }
 }
 
-/**
- * One logcat line in `-v time` format, e.g.
- * `09-25 12:34:56.789 W/ActivityManager( 1234): Slow operation`.
- * Lines that don't match (e.g. "--------- beginning of main") keep [level] null and the raw text as [message].
- */
 data class LogEntry(
     val id: Long,
     val time: String,

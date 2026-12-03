@@ -30,7 +30,6 @@ data class SettingState(
     val highTierPreset: ScrcpyTierFieldsInput = ScrcpyTierFieldsInput(),
     val isSaving: Boolean = false,
 ) : PulseState {
-    // Empty means "use the adb bundled with the app", which only works when there is one.
     val isValidAdbDirectoryPath: Boolean = adbDirectoryPath.isNotEmpty() || BundledTools.adb != null
     val isValidAdbPortNumber: Boolean = adbPortNumber.toIntOrNull() != null
     val isValidScrcpyBinaryPath: Boolean = true

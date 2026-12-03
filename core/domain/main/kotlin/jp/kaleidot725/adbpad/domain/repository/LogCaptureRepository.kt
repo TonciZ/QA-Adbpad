@@ -9,7 +9,6 @@ interface LogCaptureRepository {
     val isCapturing: StateFlow<Boolean>
     val logLines: Flow<String>
 
-    /** Lines written since the last [startCapture]; the on-screen list is capped, this is not. */
     val capturedLineCount: Long
 
     fun startCapture(
@@ -17,16 +16,13 @@ interface LogCaptureRepository {
         filter: String = "",
     )
 
-    /** Stops logcat. The capture is kept until the next [startCapture] or [discardCapture]. */
     suspend fun stopCapture()
 
-    /** Writes [lines] to [target], or the whole capture when [lines] is null. False when it could not be written. */
     suspend fun saveCapture(
         target: File,
         lines: List<String>?,
     ): Boolean
 
-    /** Clear pressed mid-capture: lines captured so far no longer count and are left out of a save. */
     fun markCleared()
 
     fun discardCapture()

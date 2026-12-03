@@ -28,10 +28,6 @@ private data class GithubRelease(
 )
 
 class CheckForUpdateUseCase {
-    // ponytail: HttpRequest.timeout() only bounds waiting for the response - DNS resolution
-    // ahead of it runs on a blocking, non-cancellable thread and can hang indefinitely (e.g.
-    // behind a VPN with a broken resolver). Wrap the whole call in a coroutine-level timeout
-    // so the UI's "checking..." spinner can never hang forever.
     suspend operator fun invoke(): UpdateInfo? = withTimeoutOrNull(REQUEST_TIMEOUT_MS) { checkForUpdate() }
 
     private suspend fun checkForUpdate(): UpdateInfo? =
@@ -61,16 +57,11 @@ class CheckForUpdateUseCase {
                         os.startsWith("windows") -> ".msi"
                         else -> ".deb"
                     }
-                // macOS ships one disk image per CPU type - take the one named for this machine.
                 val arch = if (System.getProperty("os.arch") in setOf("aarch64", "arm64")) "arm64" else "x64"
                 val candidates = release.assets.filter { it.name.endsWith(assetExt) }
                 val asset = candidates.firstOrNull { it.name.contains(arch) } ?: candidates.firstOrNull() ?: return@withContext null
 
                 UpdateInfo(version = latestVersion, downloadUrl = asset.browserDownloadUrl, htmlUrl = release.htmlUrl)
-                // ponytail: catches Throwable, not just Exception - a missing JDK module (see
-                // NoClassDefFoundError note above) throws an Error, which a plain `catch
-                // (Exception)` lets through uncaught, killing this coroutine before the UI's
-                // "checking..." state ever resets.
             } catch (_: Throwable) {
                 null
             }

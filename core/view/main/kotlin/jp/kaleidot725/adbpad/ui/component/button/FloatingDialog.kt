@@ -53,7 +53,7 @@ fun FloatingDialog(
             modifier =
                 Modifier
                     .align(Alignment.Center)
-                    .clickableNoRipple { }, // Prevent clicks from passing through the card
+                    .clickableNoRipple { },
         ) {
             Card(
                 shape = RoundedCornerShape(8.dp),

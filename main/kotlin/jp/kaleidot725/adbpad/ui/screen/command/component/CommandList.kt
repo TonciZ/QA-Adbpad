@@ -61,7 +61,6 @@ fun CommandList(
                                 isToggle = isToggle,
                                 toggleState = toggleStates[command.favoriteKey],
                                 onToggle = { onToggle(command) },
-                                // Title, two description lines and the control, with no dead space between them.
                                 modifier = Modifier.height(112.dp).fillMaxWidth(),
                             )
                         }

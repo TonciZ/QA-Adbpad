@@ -60,7 +60,6 @@ class TopStateHolder(
     private var selectedDeviceJob: Job? = null
     private var autoConnectJob: Job? = null
 
-    // Cleared when the user explicitly disconnects, so we don't fight them by reconnecting.
     private var autoConnectEnabled = true
 
     override fun onSetup() {
@@ -159,8 +158,6 @@ class TopStateHolder(
         update { copy(isProfilingDevice = true, profilingStatus = "Starting scan...") }
         try {
             val profile = profileDeviceUseCase(device) { status -> update { copy(profilingStatus = status) } }
-            // ponytail: keep the specific onProgress message (e.g. "no encoder survived connect")
-            // instead of clobbering it with a generic string - that's the actual diagnostic.
             update { copy(deviceProfile = profile, isProfilingDevice = false) }
         } catch (e: Exception) {
             println("Failed to profile device ${device.serial}: ${e.message}")
@@ -194,7 +191,6 @@ class TopStateHolder(
         update { copy(savedDevices = saved) }
     }
 
-    // Picking a saved device that is not connected: connect it and keep it connected from now on.
     private suspend fun connectSavedDevice(target: WirelessAdbTarget) {
         saveLastWirelessAdbTargetUseCase(target)
         autoConnectEnabled = true
@@ -227,11 +223,6 @@ class TopStateHolder(
         update { copy(showWirelessAdbDialog = false, wirelessAdbStatus = "", editingSavedDevice = null) }
     }
 
-    /**
-     * Adds [target] to the saved list, or - when the dialog is editing an entry - replaces that
-     * entry. A changed IP/port is a new serial as far as adb is concerned, so everything stored
-     * under the old serial (name, scrcpy options, scrcpy profile) moves to the new one.
-     */
     private suspend fun storeSavedDevice(
         target: WirelessAdbTarget,
         name: String,
@@ -252,7 +243,6 @@ class TopStateHolder(
             try {
                 disconnectDeviceUseCase(previous.host, previous.port)
             } catch (_: Exception) {
-                // the old address is usually already unreachable - that is why it is being edited
             }
         }
         saveCustomName(target.serial, name)
@@ -266,7 +256,6 @@ class TopStateHolder(
     private suspend fun removeSavedDevice() {
         val target = currentState.editingSavedDevice ?: return
         saveSavedWirelessDevicesUseCase(getSavedWirelessDevicesUseCase() - target)
-        // Otherwise auto-connect would keep bringing the removed device back.
         if (getLastWirelessAdbTargetUseCase() == target) saveLastWirelessAdbTargetUseCase(WirelessAdbTarget())
         refreshSavedDevices()
         update { copy(showWirelessAdbDialog = false, wirelessAdbStatus = "", editingSavedDevice = null) }
@@ -281,7 +270,6 @@ class TopStateHolder(
         update { copy(wirelessAdbLoading = true, wirelessAdbStatus = "") }
         try {
             val result = connectDeviceUseCase(host, port)
-            // adb reports failures as text ("failed to connect to ...", "cannot connect to ..."), not exceptions.
             if (isConnectSuccess(result)) {
                 val target = WirelessAdbTarget(host, port)
                 saveLastWirelessAdbTargetUseCase(target)
@@ -325,8 +313,6 @@ class TopStateHolder(
         }
     }
 
-    // Keeps the last successfully connected wireless device attached: whenever it is missing
-    // from the device list, retry `adb connect` to the saved host:port.
     private fun startAutoConnect() {
         autoConnectJob?.cancel()
         autoConnectJob =
@@ -337,7 +323,6 @@ class TopStateHolder(
                     val listed = currentState.devices.firstOrNull { it.serial == serial }
                     if (autoConnectEnabled && target.host.isNotBlank() && listed?.state != DeviceState.DEVICE) {
                         try {
-                            // A stale "offline" entry makes adb answer "already connected" without retrying.
                             if (listed?.state == DeviceState.OFFLINE) disconnectDeviceUseCase(target.host, target.port)
                             connectDeviceUseCase(target.host, target.port)
                         } catch (e: Exception) {
@@ -349,8 +334,6 @@ class TopStateHolder(
             }
     }
 
-    // The name lives in the per-device settings (same field as Device Settings > Name),
-    // so it shows up in the device selector and stays in sync with manual renames.
     private suspend fun loadCustomName(serial: String): String =
         deviceSettingsRepository.getDeviceSettings(Device(serial, "", DeviceState.OFFLINE)).customName ?: ""
 
@@ -374,9 +357,6 @@ class TopStateHolder(
         deviceJob =
             coroutineScope.launch {
                 while (isActive) {
-                    // ponytail: the first polls can run before the adb server is up (it is started
-                    // in parallel at launch). An uncaught failure here used to end this loop for
-                    // good, leaving "Not found device" on screen until a manual refresh.
                     try {
                         val devices = updateDevicesUseCase()
                         update { this.copy(devices = devices) }

@@ -23,8 +23,6 @@ sealed class OSContext(
             }
         }
 
-        // ponytail: Linux used to share the Windows branch (~/adbpad). Keep using that folder
-        // when it already holds data so nobody loses settings; new installs follow XDG.
         private fun linuxDirectory(): String {
             val home = System.getProperty("user.home")
             val legacy = "$home/adbpad/"

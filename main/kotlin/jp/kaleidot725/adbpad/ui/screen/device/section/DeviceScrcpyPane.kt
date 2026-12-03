@@ -56,13 +56,11 @@ fun DeviceScrcpyPane(
             onUpdateDeviceSettings(deviceSettings.copy(scrcpyOptions = newOptions))
         }
 
-        // Video Options
         SubTitle(
             text = Language.videoOptionsSection,
             modifier = Modifier.padding(horizontal = 4.dp),
         )
 
-        // No Video checkbox first
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
@@ -78,7 +76,6 @@ fun DeviceScrcpyPane(
             )
         }
 
-        // Max Size
         DefaultOutlineTextField(
             id = "maxSize",
             initialText = scrcpyOptions.maxSize?.toString() ?: "",
@@ -92,7 +89,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Video Bit Rate
         DefaultOutlineTextField(
             id = "videoBitRate",
             initialText = scrcpyOptions.videoBitRate?.toString() ?: "",
@@ -106,7 +102,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Max FPS
         DefaultOutlineTextField(
             id = "maxFps",
             initialText = scrcpyOptions.maxFps?.toString() ?: "",
@@ -120,7 +115,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Video Codec Dropdown
         EnumDropDown(
             selectedValue = scrcpyOptions.videoCodec,
             values = VideoCodec.entries.toList(),
@@ -133,7 +127,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Video Source Dropdown
         EnumDropDown(
             selectedValue = scrcpyOptions.videoSource,
             values = VideoSource.entries.toList(),
@@ -146,7 +139,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Audio Options
         SubTitle(
             text = Language.audioOptionsSection,
             modifier = Modifier.padding(horizontal = 4.dp),
@@ -167,7 +159,6 @@ fun DeviceScrcpyPane(
             )
         }
 
-        // Audio Bit Rate
         DefaultOutlineTextField(
             id = "audioBitRate",
             initialText = scrcpyOptions.audioBitRate?.toString() ?: "",
@@ -181,7 +172,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Audio Buffer
         DefaultOutlineTextField(
             id = "audioBuffer",
             initialText = scrcpyOptions.audioBuffer?.toString() ?: "",
@@ -195,7 +185,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Audio Codec Dropdown
         EnumDropDown(
             selectedValue = scrcpyOptions.audioCodec,
             values = AudioCodec.entries.toList(),
@@ -208,7 +197,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Audio Source Dropdown
         EnumDropDown(
             selectedValue = scrcpyOptions.audioSource,
             values = AudioSource.entries.toList(),
@@ -221,13 +209,11 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Display Options
         SubTitle(
             text = Language.displayOptionsSection,
             modifier = Modifier.padding(horizontal = 4.dp),
         )
 
-        // Window Title
         DefaultOutlineTextField(
             id = "windowTitle",
             initialText = scrcpyOptions.windowTitle ?: "",
@@ -240,7 +226,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Display ID
         DefaultOutlineTextField(
             id = "displayId",
             initialText = scrcpyOptions.displayId?.toString() ?: "",
@@ -253,7 +238,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Window X
         DefaultOutlineTextField(
             id = "windowX",
             initialText = scrcpyOptions.windowX?.toString() ?: "",
@@ -266,7 +250,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Window Y
         DefaultOutlineTextField(
             id = "windowY",
             initialText = scrcpyOptions.windowY?.toString() ?: "",
@@ -279,7 +262,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Window Width
         DefaultOutlineTextField(
             id = "windowWidth",
             initialText = scrcpyOptions.windowWidth?.toString() ?: "",
@@ -292,7 +274,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Window Height
         DefaultOutlineTextField(
             id = "windowHeight",
             initialText = scrcpyOptions.windowHeight?.toString() ?: "",
@@ -305,7 +286,6 @@ fun DeviceScrcpyPane(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Boolean Options
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -338,7 +318,6 @@ fun DeviceScrcpyPane(
             }
         }
 
-        // Control Options
         SubTitle(
             text = Language.controlOptionsSection,
             modifier = Modifier.padding(horizontal = 4.dp),
@@ -452,7 +431,6 @@ private fun <T> EnumDropDown(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Invisible clickable overlay
         Box(
             modifier =
                 Modifier

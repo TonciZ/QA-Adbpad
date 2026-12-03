@@ -81,19 +81,12 @@ class ScreenshotCommandRepositoryImpl(
         }
     }
 
-    // ponytail: shell out to the real adb binary instead of the adam library's reimplementation
-    // of the sync/framebuffer protocol - adam silently no-ops on some OEM (Android TV) daemons
-    // that misreport protocol feature support. `adb exec-out` is what works everywhere.
     private suspend fun capture(
         device: Device,
         file: File,
     ): Boolean {
         var process: Process? = null
         return try {
-            // ponytail: create the folder here, not once at startup. On a fresh install the
-            // app's own data folder does not exist yet when this class is built, the old
-            // single-level mkdir() failed silently, and every capture then failed too.
-            // Only when it is missing: first capture after install, or the user deleted it.
             file.parentFile?.let { folder -> if (!folder.isDirectory) folder.mkdirs() }
             coroutineScope {
                 val adb =
@@ -101,8 +94,6 @@ class ScreenshotCommandRepositoryImpl(
                         .processBuilder(settingRepository, "-s", device.serial, "exec-out", "screencap", "-p")
                         .start()
                 process = adb
-                // Reading the pipe blocks and ignores coroutine timeouts; ending the process is
-                // what actually unblocks it when a device stops answering.
                 val watchdog =
                     launch {
                         delay(CAPTURE_TIMEOUT)
@@ -121,7 +112,6 @@ class ScreenshotCommandRepositoryImpl(
             println("Screenshot failed: ${e.message}")
             false
         } finally {
-            // Never leave `adb screencap` running after a failed or abandoned capture.
             process?.destroyForcibly()
         }.also { captured -> if (!captured) file.delete() }
     }
@@ -144,8 +134,6 @@ class ScreenshotCommandRepositoryImpl(
             return File(osContext.screenshotDirectory + fileName)
         }
 
-        // ponytail: device label is round-tripped through the filename, so a device name with
-        // symbols renders slightly mangled on re-list - acceptable, avoids a sidecar metadata file.
         private fun sanitizeDeviceLabel(label: String): String = label.replace(Regex("[^A-Za-z0-9.-]"), "-")
 
         private fun parseDeviceLabel(fileName: String): String? {

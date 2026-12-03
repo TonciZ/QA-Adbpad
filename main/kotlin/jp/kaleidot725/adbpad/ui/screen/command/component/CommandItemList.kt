@@ -96,7 +96,6 @@ fun CommandItemList(
                     checked = toggleState ?: false,
                     onCheckedChange = { onToggle() },
                     enabled = canExecute,
-                    // The default outline (onSurface at 50%) drops below 3:1 on a hovered or running card.
                     colors = SwitchDefaults.colors(uncheckedBorderColor = MaterialTheme.colorScheme.onSurface),
                 )
             } else {

@@ -206,12 +206,9 @@ class SettingStateHolder(
         val update = currentState.availableUpdate ?: return
         update { copy(isInstallingUpdate = true) }
         val started = downloadAndInstallUpdateUseCase(update)
-        // ponytail: on success the use case calls exitProcess(0) itself - this only runs
-        // when the download/launch actually failed.
         if (!started) {
             update { copy(isInstallingUpdate = false, updateCheckMessage = Language.settingUpdateDownloadFailed) }
         } else {
-            // Only reached on Linux, where the release page was opened in the browser instead.
             update { copy(isInstallingUpdate = false) }
         }
     }

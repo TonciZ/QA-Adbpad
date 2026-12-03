@@ -12,7 +12,6 @@ data class WirelessAdbTarget(
     companion object {
         const val DEFAULT_PORT = 5555
 
-        /** Accepts `192.168.1.5`, `192.168.1.5:5555` and `adb connect 192.168.1.5:5555`; a port in the text wins. */
         fun parse(
             hostText: String,
             port: Int,

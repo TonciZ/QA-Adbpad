@@ -257,7 +257,6 @@ object TurkishResources : StringResources {
     override val sortByNameAsc: String = "İsim (artan sıra)"
     override val sortByNameDesc: String = " İsim (azalan sıra)"
 
-    // TopSection tooltips
     override val tooltipRefresh: String = "Yenile"
     override val tooltipPower: String = "Güç"
     override val tooltipVolumeUp: String = "Sesi Artır"
@@ -270,7 +269,6 @@ object TurkishResources : StringResources {
     override val tooltipCheckDeviceLiveness: String = "Cihazin yanit verip vermedigini kontrol et"
     override val tooltipRestartDevice: String = "Cihazi yeniden baslat (adb reboot)"
 
-    // Wireless ADB Dialog
     override val wirelessAdbTitle: String = "Kablosuz ADB"
     override val wirelessAdbHost: String = "IP Adresi"
     override val wirelessAdbPort: String = "Port"
@@ -283,7 +281,6 @@ object TurkishResources : StringResources {
     override val wirelessAdbEditTitle: String = "Kayıtlı cihazı düzenle"
     override val savedDeviceNotConnected: String = "Kayıtlı - bağlanmak için tıklayın"
 
-    // NavigationRail tooltips
     override val tooltipCommand: String = "Komut"
     override val tooltipText: String = "Metin"
     override val tooltipScreenshot: String = "Ekran Görüntüsü"
@@ -292,16 +289,13 @@ object TurkishResources : StringResources {
     override val tooltipScrcpy: String = "Scrcpy'yi Başlat"
     override val tooltipApp: String = "Uygulamalar"
 
-    // MenuBar Window menu
     override val menuWindowAlwaysOnTop: String = "Her Zaman Üstte"
 
-    // Device Settings Screen
     override val deviceSettingsTitle: String = "Cihaz Ayarları"
     override val deviceNameSection: String = "Cihaz Adı"
     override val customDeviceNameLabel: String = "Özel Ad"
     override val scrcpySettingsSection: String = "Scrcpy Ayarları"
 
-    // Scrcpy Options Section
     override val videoOptionsSection: String = "Video Seçenekleri"
     override val audioOptionsSection: String = "Ses Seçenekleri"
     override val displayOptionsSection: String = "Ekran Seçenekleri"
@@ -342,7 +336,6 @@ object TurkishResources : StringResources {
     override val invalidCharactersMessage: String = "İsimde geçersiz karakterler var"
     override val fileNameDuplicateMessage: String = "İsim zaten mevcut"
 
-    // Setting Categories
     override val categoryAppearance: String = "Görünüm"
     override val categorySDK: String = "SDK"
     override val categoryUpdates: String = "Guncellemeler"
@@ -364,11 +357,9 @@ object TurkishResources : StringResources {
     override val updateBannerDownloading: String =
         "Güncelleme indiriliyor. Uygulama kendiliğinden kapanıp yeniden açılacak..."
 
-    // Device Setting Categories
     override val categoryDevice: String = "Cihaz"
     override val categoryScrcpy: String = "Scrcpy"
 
-    // Log screen
     override val tooltipLog: String = "Günlük"
     override val logStart: String = "Günlüğü Başlat"
     override val logStop: String = "Durdur ve Kaydet"

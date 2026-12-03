@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: No new comments
+        run: node scripts/comments.mjs
       - uses: actions/setup-java@v5
         with:
           distribution: 'corretto'

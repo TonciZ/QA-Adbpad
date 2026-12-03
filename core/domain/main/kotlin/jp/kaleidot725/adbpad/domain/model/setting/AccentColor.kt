@@ -3,9 +3,6 @@ package jp.kaleidot725.adbpad.domain.model.setting
 import androidx.compose.ui.graphics.Color
 import jp.kaleidot725.adbpad.domain.model.language.Language
 
-// Light-theme colours are used for link text on white and as button backgrounds under white
-// text. Each keeps at least 4.5:1 (WCAG AA, normal text) in every state, including when a
-// hover or press layer lightens the button or tints the background behind the text.
 enum class AccentColor(
     val lightColor: Color,
     val darkColor: Color,

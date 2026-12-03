@@ -13,7 +13,6 @@ def build():
     d.rounded_rectangle((x0, y0, x1, y1), radius=int(S * 0.05), fill=WHITE)
     t = int(S * 0.05)
     d.rounded_rectangle((x0 + t, y0 + t, x1 - t, y1 - t), radius=int(S * 0.025), fill=TILE)
-    # TV feet: two short legs, wide apart (reads as TV, not monitor)
     fw = int(S * 0.07)
     for fx in (int(S * 0.29), int(S * 0.64)):
         d.rounded_rectangle((fx, y1 - 20, fx + fw, int(S * 0.76)), radius=int(S * 0.02), fill=WHITE)

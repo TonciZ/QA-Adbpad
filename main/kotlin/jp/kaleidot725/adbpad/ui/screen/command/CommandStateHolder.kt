@@ -37,8 +37,6 @@ class CommandStateHolder(
 ) : PulseStore<CommandState, CommandAction, CommandSideEffect, AppBroadCast, AppUnicast>(initialUiState = CommandState()) {
     private var customCommandJob: Job? = null
 
-    // Counts the flips of each switch. A confirmation only reports back while it is still the
-    // latest flip of its switch, so a quick second flip cannot be overruled by the first one.
     private val toggleFlips = mutableMapOf<String, Int>()
 
     private companion object {
@@ -168,13 +166,6 @@ class CommandStateHolder(
         )
     }
 
-    /**
-     * A command can "succeed" and still change nothing - the setting does not exist on this
-     * kind of device (cellular data on a TV stick) or the system refuses it. So the device is
-     * asked what the setting is now. Some settings take a moment to switch (Wi-Fi, Bluetooth),
-     * hence a few tries. If it never reaches the wanted state, the switch goes back to what
-     * the device reports and a plain message says so.
-     */
     private suspend fun confirmToggle(
         device: Device,
         def: ToggleCommandDef,
@@ -195,7 +186,6 @@ class CommandStateHolder(
             if (actual == wanted) break
             if (attempt < CONFIRM_ATTEMPTS) delay(CONFIRM_INTERVAL_MS)
         }
-        // The user may have switched device or flipped the same switch again while we waited.
         if (state.value.selectedDevice?.serial != device.serial) return
         if (toggleFlips[def.onKey] != flip) return
         if (actual == wanted) {
@@ -205,7 +195,6 @@ class CommandStateHolder(
         }
     }
 
-    // ponytail: sequential queries; parallel if >2s on real device
     private suspend fun queryToggleStates(device: Device) {
         val states = mutableMapOf<String, Boolean?>()
         val flipsAtStart = toggleFlips.toMap()
@@ -217,13 +206,10 @@ class CommandStateHolder(
                 states[def.onKey] = null
             }
         }
-        // Switches flipped while this (slow, one query at a time) read was running keep the value
-        // their own confirmation set; the read's snapshot of them is older.
         val flippedMeanwhile = toggleFlips.filter { (key, count) -> count != flipsAtStart[key] }.keys
         update { copy(toggleStates = states + toggleStates.filterKeys { it in flippedMeanwhile }) }
     }
 
-    // Deliberately not gated on a selected device: `adb connect` is how a device gets there.
     private fun runCustomCommand(input: String) {
         if (input.isBlank() || customCommandJob?.isActive == true) return
         customCommandJob =

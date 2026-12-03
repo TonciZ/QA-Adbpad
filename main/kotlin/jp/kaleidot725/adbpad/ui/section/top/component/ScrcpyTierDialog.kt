@@ -82,8 +82,6 @@ fun ScrcpyTierDialog(
                 )
             }
 
-            // ponytail: shown right under the scan button/status, not mixed in with the fixed
-            // tiers above - that's exactly where the user is already looking when the scan finishes.
             if (deviceProfile != null) {
                 TierButton(
                     title = Language.scrcpyTierCustomLabel,

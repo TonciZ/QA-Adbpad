@@ -39,8 +39,6 @@ fun CommandTabItem(
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    // False when the tab row is short of space: the tab shows its icon only, the title moves
-    // to a tooltip and to the icon's description.
     showLabel: Boolean = true,
 ) {
     val content: @Composable () -> Unit = {
