@@ -30,13 +30,14 @@ jobs:
           gem install danger danger-junit danger-checkstyle_format
       - name: Run test
         run: |
-          ./gradlew test
-        continue-on-error: true
+          ./gradlew jvmTest --continue
       - name: Run ktlint
+        if: ${{ !cancelled() }}
         run: |
           ./gradlew ktlintCheck
         continue-on-error: true
       - name: Run danger
+        if: ${{ !cancelled() }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
