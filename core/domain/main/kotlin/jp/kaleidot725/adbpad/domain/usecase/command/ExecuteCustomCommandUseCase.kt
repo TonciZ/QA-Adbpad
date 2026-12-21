@@ -12,7 +12,7 @@ class ExecuteCustomCommandUseCase(
 ) {
     suspend operator fun invoke(
         input: String,
-        selectedSerial: () -> String?,
+        selectedSerial: String?,
     ) {
         val commands = CustomCommandParser.parse(input)
         if (commands.isEmpty()) return
@@ -22,7 +22,7 @@ class ExecuteCustomCommandUseCase(
 
         try {
             for (command in commands) {
-                val args = CustomCommandParser.withDevice(command, connectedSerial ?: selectedSerial())
+                val args = CustomCommandParser.withDevice(command, connectedSerial ?: selectedSerial)
                 transcript.startCommand(CustomCommandParser.display(args))
                 publish(transcript)
 

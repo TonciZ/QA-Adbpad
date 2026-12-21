@@ -8,5 +8,10 @@ data class Device(
     val name: String = "",
     val state: DeviceState,
 ) {
+    val isReady: Boolean get() = state == DeviceState.DEVICE
+    val isEmulator: Boolean get() = serial.startsWith("emulator-")
+    val isNetwork: Boolean get() = ':' in serial || "._adb-tls-" in serial || "._adb." in serial
+    val isUsb: Boolean get() = !isNetwork && !isEmulator
+
     val displayName: String = if (name.isNotBlank()) name else serial
 }

@@ -1,6 +1,9 @@
 package jp.kaleidot725.adbpad.ui.section.top.state
 
+import jp.kaleidot725.adbpad.domain.model.command.AccessibilityToggle
 import jp.kaleidot725.adbpad.domain.model.command.DeviceControlCommand
+import jp.kaleidot725.adbpad.domain.model.command.QaOperation
+import jp.kaleidot725.adbpad.domain.model.command.SettingsPage
 import jp.kaleidot725.adbpad.domain.model.device.Device
 import jp.kaleidot725.adbpad.domain.model.device.ScrcpyTierLevel
 import jp.kaleidot725.adbpad.domain.model.setting.WirelessAdbTarget
@@ -13,7 +16,37 @@ sealed class TopAction : PulseAction {
 
     data class ExecuteCommand(
         val command: DeviceControlCommand,
+        val serial: String? = null,
     ) : TopAction()
+
+    data class OpenSettingsPage(
+        val serial: String,
+        val page: SettingsPage,
+    ) : TopAction()
+
+    data class SetAccessibility(
+        val serial: String,
+        val toggle: AccessibilityToggle,
+        val enabled: Boolean,
+    ) : TopAction()
+
+    data class RefreshRemoteSettings(
+        val serial: String,
+    ) : TopAction()
+
+    data class Focus(
+        val serial: String,
+        val action: FocusAction,
+    ) : TopAction()
+
+    data class RunQa(
+        val serial: String,
+        val operation: QaOperation,
+    ) : TopAction()
+
+    data object OpenRemote : TopAction()
+
+    data object CloseRemote : TopAction()
 
     data object LaunchScrcpy : TopAction()
 
@@ -50,27 +83,29 @@ sealed class TopAction : PulseAction {
     ) : TopAction()
 
     data class SaveWirelessDevice(
-        val host: String,
-        val port: Int,
+        val target: WirelessAdbTarget,
         val name: String,
+        val reconnect: Boolean,
     ) : TopAction()
 
     data object RemoveSavedDevice : TopAction()
 
+    data class ReadUsbAddress(
+        val device: Device,
+    ) : TopAction()
+
     data class ConnectWirelessAdb(
-        val host: String,
-        val port: Int,
+        val target: WirelessAdbTarget,
         val name: String,
+        val reconnect: Boolean,
     ) : TopAction()
 
     data class PairWirelessAdb(
-        val host: String,
-        val port: Int,
+        val target: WirelessAdbTarget,
         val code: String,
     ) : TopAction()
 
     data class DisconnectWirelessAdb(
-        val host: String,
-        val port: Int,
+        val target: WirelessAdbTarget,
     ) : TopAction()
 }

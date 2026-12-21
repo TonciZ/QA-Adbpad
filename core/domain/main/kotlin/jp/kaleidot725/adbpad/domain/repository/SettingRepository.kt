@@ -38,11 +38,16 @@ interface SettingRepository {
 
     suspend fun getScrcpyTierPresets(): ScrcpyTierPresets
 
-    suspend fun updateLastWirelessAdbTarget(target: WirelessAdbTarget): Boolean
+    suspend fun updateSelectedDeviceSerial(serial: String?): Boolean
+
+    suspend fun getSelectedDeviceSerial(): String?
 
     suspend fun getLastWirelessAdbTarget(): WirelessAdbTarget
 
-    suspend fun updateSavedWirelessDevices(devices: List<WirelessAdbTarget>): Boolean
+    suspend fun updateSavedWirelessDevices(
+        devices: List<WirelessAdbTarget>,
+        reconnect: WirelessAdbTarget,
+    ): Boolean
 
     suspend fun getSavedWirelessDevices(): List<WirelessAdbTarget>
 

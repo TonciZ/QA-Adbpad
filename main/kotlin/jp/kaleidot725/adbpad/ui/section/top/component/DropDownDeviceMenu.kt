@@ -53,11 +53,11 @@ fun DropDownDeviceMenu(
 
     val savedBySerial = savedDevices.associateBy { it.target.serial }
     val notConnected = savedDevices.filter { saved -> devices.none { it.serial == saved.target.serial } }
-    val offlineSerials = devices.filter { it.state == DeviceState.OFFLINE }.map { it.serial }.toSet()
 
     Box(modifier) {
         DeviceSelector(
             selectedDevice = selectedDevice,
+            hasDevices = devices.isNotEmpty(),
             onClick = { if (!expanded) expanded = true },
             modifier =
                 Modifier
@@ -83,13 +83,14 @@ fun DropDownDeviceMenu(
         ) {
             devices.forEach { device ->
                 val saved = savedBySerial[device.serial]
+                val retry = saved != null && device.state == DeviceState.OFFLINE
                 DropdownMenuItem(
                     text = {
                         Column(modifier = Modifier.padding(horizontal = 4.dp)) {
                             DeviceLabel(device = device)
-                            if (device.serial in offlineSerials) {
+                            if (retry) {
                                 Text(
-                                    text = Language.deviceHintOffline,
+                                    text = Language.savedDeviceNotConnected,
                                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
                                     color = MaterialTheme.colorScheme.error,
                                 )
@@ -106,7 +107,7 @@ fun DropDownDeviceMenu(
                             }
                         },
                     onClick = {
-                        onSelectDevice(device)
+                        if (retry) onConnectSavedDevice(saved.target) else onSelectDevice(device)
                         expanded = false
                     },
                 )

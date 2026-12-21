@@ -31,6 +31,7 @@ import jp.kaleidot725.adbpad.ui.common.resource.clickableBackground
 fun DeviceSelector(
     selectedDevice: Device?,
     onClick: () -> Unit,
+    hasDevices: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier) {
@@ -50,7 +51,7 @@ fun DeviceSelector(
                 )
             } else {
                 Text(
-                    text = Language.notFoundDevice,
+                    text = if (hasDevices) Language.chooseDevice else Language.notFoundDevice,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
@@ -63,7 +64,7 @@ fun DeviceSelector(
 
             Icon(
                 imageVector = Icons.Filled.ArrowDropDown,
-                contentDescription = "Device DropDown Icon",
+                contentDescription = Language.chooseDevice,
                 tint = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.align(Alignment.CenterVertically),
             )
@@ -84,29 +85,27 @@ fun DeviceLabel(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        val transport =
+            when {
+                device.isEmulator -> Language.transportEmulator
+                device.isNetwork -> Language.transportNetwork
+                else -> "USB"
+            }
         val hint =
             when (device.state) {
                 DeviceState.UNAUTHORIZED, DeviceState.AUTHORIZING -> Language.deviceHintUnauthorized
                 DeviceState.CONNECTING -> Language.deviceHintConnecting
-                else -> null
+                DeviceState.OFFLINE -> if (device.isUsb) Language.usbOffline else Language.deviceHintOffline
+                DeviceState.DEVICE -> device.serial.takeIf { device.name.isNotBlank() }
+                else -> device.state.name
             }
-        if (hint != null) {
-            Text(
-                text = hint,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
-                color = MaterialTheme.colorScheme.error,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        } else if (device.name.isNotBlank()) {
-            Text(
-                text = device.serial,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        Text(
+            text = listOfNotNull(transport, hint).joinToString(" · "),
+            style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
+            color = if (device.isReady) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

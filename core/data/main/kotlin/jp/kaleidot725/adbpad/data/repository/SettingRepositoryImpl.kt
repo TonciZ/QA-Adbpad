@@ -105,11 +105,15 @@ class SettingRepositoryImpl : SettingRepository {
         }
     }
 
-    override suspend fun updateLastWirelessAdbTarget(target: WirelessAdbTarget): Boolean {
-        return withContext(Dispatchers.IO) {
-            return@withContext SettingFileCreator.update { it.copy(lastWirelessAdbTarget = target) }
+    override suspend fun updateSelectedDeviceSerial(serial: String?): Boolean =
+        withContext(Dispatchers.IO) {
+            SettingFileCreator.update { it.copy(selectedDeviceSerial = serial) }
         }
-    }
+
+    override suspend fun getSelectedDeviceSerial(): String? =
+        withContext(Dispatchers.IO) {
+            SettingFileCreator.load().selectedDeviceSerial
+        }
 
     override suspend fun getLastWirelessAdbTarget(): WirelessAdbTarget {
         return withContext(Dispatchers.IO) {
@@ -118,11 +122,13 @@ class SettingRepositoryImpl : SettingRepository {
         }
     }
 
-    override suspend fun updateSavedWirelessDevices(devices: List<WirelessAdbTarget>): Boolean {
-        return withContext(Dispatchers.IO) {
-            return@withContext SettingFileCreator.update { it.copy(savedWirelessDevices = devices) }
+    override suspend fun updateSavedWirelessDevices(
+        devices: List<WirelessAdbTarget>,
+        reconnect: WirelessAdbTarget,
+    ): Boolean =
+        withContext(Dispatchers.IO) {
+            SettingFileCreator.update { it.copy(savedWirelessDevices = devices, lastWirelessAdbTarget = reconnect) }
         }
-    }
 
     override suspend fun getSavedWirelessDevices(): List<WirelessAdbTarget> {
         return withContext(Dispatchers.IO) {

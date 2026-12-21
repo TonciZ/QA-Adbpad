@@ -3,6 +3,7 @@ package jp.kaleidot725.adbpad.di
 import jp.kaleidot725.adbpad.data.repository.DeviceSettingsRepositoryImpl
 import jp.kaleidot725.adbpad.data.repository.InstalledAppRepositoryImpl
 import jp.kaleidot725.adbpad.data.repository.NormalCommandFavoriteRepositoryImpl
+import jp.kaleidot725.adbpad.data.repository.QaProfileRepositoryImpl
 import jp.kaleidot725.adbpad.data.repository.SettingRepositoryImpl
 import jp.kaleidot725.adbpad.data.repository.TextCommandRepositoryImpl
 import jp.kaleidot725.adbpad.domain.repository.AdbClientProvider
@@ -25,6 +26,7 @@ import jp.kaleidot725.adbpad.domain.repository.NormalCommandOutputRepository
 import jp.kaleidot725.adbpad.domain.repository.NormalCommandOutputRepositoryImpl
 import jp.kaleidot725.adbpad.domain.repository.NormalCommandRepository
 import jp.kaleidot725.adbpad.domain.repository.NormalCommandRepositoryImpl
+import jp.kaleidot725.adbpad.domain.repository.QaProfileRepository
 import jp.kaleidot725.adbpad.domain.repository.ScrcpyProcessRepository
 import jp.kaleidot725.adbpad.domain.repository.ScrcpyProcessRepositoryImpl
 import jp.kaleidot725.adbpad.domain.repository.ScreenshotCommandRepository
@@ -35,9 +37,10 @@ import org.koin.dsl.module
 
 val repositoryModule =
     module {
+        single<QaProfileRepository> { QaProfileRepositoryImpl() }
         single { AdbClientProvider(settingRepository = get()) }
         single<DeviceRepository> {
-            DeviceRepositoryImpl(deviceSettingsRepository = get(), adbClientProvider = get())
+            DeviceRepositoryImpl(deviceSettingsRepository = get(), adbClientProvider = get(), settingRepository = get())
         }
         single<NormalCommandOutputRepository> {
             NormalCommandOutputRepositoryImpl()

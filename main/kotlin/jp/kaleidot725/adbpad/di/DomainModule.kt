@@ -11,7 +11,12 @@ import jp.kaleidot725.adbpad.domain.usecase.appearance.SaveAppearanceUseCase
 import jp.kaleidot725.adbpad.domain.usecase.command.ExecuteCommandUseCase
 import jp.kaleidot725.adbpad.domain.usecase.command.ExecuteCustomCommandUseCase
 import jp.kaleidot725.adbpad.domain.usecase.command.ExecuteDeviceControlCommandUseCase
+import jp.kaleidot725.adbpad.domain.usecase.command.FocusUseCase
 import jp.kaleidot725.adbpad.domain.usecase.command.GetNormalCommandGroup
+import jp.kaleidot725.adbpad.domain.usecase.command.GetRemoteControlsUseCase
+import jp.kaleidot725.adbpad.domain.usecase.command.QaCapture
+import jp.kaleidot725.adbpad.domain.usecase.command.QaToolsUseCase
+import jp.kaleidot725.adbpad.domain.usecase.command.RemoteSettingsUseCase
 import jp.kaleidot725.adbpad.domain.usecase.command.ToggleNormalCommandFavorite
 import jp.kaleidot725.adbpad.domain.usecase.device.CheckDeviceLivenessUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.ConnectDeviceUseCase
@@ -19,9 +24,9 @@ import jp.kaleidot725.adbpad.domain.usecase.device.DisconnectDeviceUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.GetLastWirelessAdbTargetUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.GetSavedWirelessDevicesUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.GetSelectedDeviceFlowUseCase
+import jp.kaleidot725.adbpad.domain.usecase.device.GetWifiAddressUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.PairDeviceUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.RestartDeviceUseCase
-import jp.kaleidot725.adbpad.domain.usecase.device.SaveLastWirelessAdbTargetUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.SaveSavedWirelessDevicesUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.SelectDeviceUseCase
 import jp.kaleidot725.adbpad.domain.usecase.device.UpdateDevicesUseCase
@@ -50,6 +55,9 @@ import org.koin.dsl.module
 
 val domainModule =
     module {
+        factory { FocusUseCase(get(), get()) }
+        factory { QaCapture(get(), get()) }
+        factory { QaToolsUseCase(get(), get(), get(), get(), get()) }
         factory {
             StartAdbUseCase(get())
         }
@@ -64,6 +72,12 @@ val domainModule =
         }
         factory {
             ExecuteDeviceControlCommandUseCase(get())
+        }
+        factory {
+            GetRemoteControlsUseCase(get())
+        }
+        factory {
+            RemoteSettingsUseCase(get())
         }
         factory {
             GetNormalCommandGroup(get(), get())
@@ -115,9 +129,6 @@ val domainModule =
         }
         factory {
             GetLastWirelessAdbTargetUseCase(get())
-        }
-        factory {
-            SaveLastWirelessAdbTargetUseCase(get())
         }
         factory {
             GetSavedWirelessDevicesUseCase(get())
@@ -175,6 +186,9 @@ val domainModule =
         }
         factory {
             ConnectDeviceUseCase(get())
+        }
+        factory {
+            GetWifiAddressUseCase(get())
         }
         factory {
             PairDeviceUseCase(get())

@@ -6,5 +6,8 @@ import jp.kaleidot725.adbpad.domain.repository.SettingRepository
 class SaveSavedWirelessDevicesUseCase(
     private val settingRepository: SettingRepository,
 ) {
-    suspend operator fun invoke(devices: List<WirelessAdbTarget>): Boolean = settingRepository.updateSavedWirelessDevices(devices)
+    suspend operator fun invoke(
+        devices: List<WirelessAdbTarget>,
+        reconnect: WirelessAdbTarget,
+    ): Boolean = settingRepository.updateSavedWirelessDevices(devices, reconnect)
 }

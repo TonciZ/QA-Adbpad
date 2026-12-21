@@ -257,6 +257,26 @@ object JapaneseResources : StringResources {
     override val adbErrorOpenSetting = "設定を開く"
 
     override val tooltipRefresh: String = "更新"
+    override val remoteQuickSettings = "クイック設定"
+    override val remoteAccessibility = "ユーザー補助"
+    override val remoteCaptions = "字幕"
+    override val remoteNetwork = "ネットワーク"
+    override val remoteDeveloper = "開発者向けオプション"
+    override val remoteContrast = "高コントラスト テキスト"
+    override val remoteInversion = "色反転"
+    override val remoteSettingsError = "変更を確認できませんでした。デバイスの設定をご確認ください。"
+    override val remoteTitle = "リモコン"
+    override val remoteMenu = "メニュー"
+    override val remoteUp = "上"
+    override val remoteDown = "下"
+    override val remoteLeft = "左"
+    override val remoteRight = "右"
+    override val remoteOk = "決定"
+    override val remoteRewind = "巻き戻し"
+    override val remotePlayPause = "再生・一時停止"
+    override val remoteFastForward = "早送り"
+    override val remoteHint = "矢印で移動 · Enter で決定 · Backspace で戻る"
+    override val remoteFailed = "キーを送信できません。接続を確認してください。"
     override val tooltipPower: String = "電源"
     override val tooltipVolumeUp: String = "音量アップ"
     override val tooltipVolumeDown: String = "音量ダウン"
@@ -268,9 +288,24 @@ object JapaneseResources : StringResources {
     override val tooltipCheckDeviceLiveness: String = "デバイスの応答を確認"
     override val tooltipRestartDevice: String = "デバイスを再起動 (adb reboot)"
 
+    override val chooseDevice = "デバイスを選択"
+    override val transportNetwork = "ネットワーク"
+    override val transportEmulator = "エミュレーター"
+    override val usbOffline = "ケーブルと USB デバッグを確認"
+    override val useUsbAddress = "USB から Wi-Fi IP を取得"
+    override val usbAddressMissing = "Wi-Fi アドレスが見つかりません。Wi-Fi を確認するか IP を入力してください。"
+    override val directAdbHint = "Fire TV やネットワーク デバッグ対応の Android TV では 5555 を試してください。ワイヤレス デバッグではメイン画面のポートを使います。"
+    override val pairAdbHint = "ワイヤレス デバッグでペア設定コードを選び、一時ポートと 6 桁のコードを入力します。"
+    override val pairedHint = "ペア設定完了。ワイヤレス デバッグのメイン画面の接続ポートを入力して接続してください。"
+    override val pairingPort = "ペア設定ポート"
+    override val autoReconnect = "このデバイスに自動再接続（1 台のみ）"
+    override val invalidEndpoint = "IP またはホスト名と 1～65535 のポートを入力してください。"
+    override val connectionTimeout = "デバイスのデバッグ許可を確認し、再試行してください。"
+    override val saveDeviceFailed = "デバイス設定を保存できませんでした。"
+    override val duplicateAddress = "このアドレスは別のデバイスで使用中です。"
     override val wirelessAdbTitle: String = "ワイヤレスADB"
     override val wirelessAdbHost: String = "IPアドレス"
-    override val wirelessAdbPort: String = "ポート"
+    override val wirelessAdbPort = "接続ポート"
     override val wirelessAdbPairingCode: String = "ペアリングコード"
     override val wirelessAdbDeviceName: String = "デバイス名（任意）"
     override val wirelessAdbConnect: String = "接続"
@@ -392,11 +427,9 @@ object JapaneseResources : StringResources {
     override val wirelessAdbHelpTitle: String =
         "どこで確認できますか？"
     override val wirelessAdbHelp: String =
-        "1. テレビで 設定 > デバイス設定 > 情報 を開き、「ビルド」を7回押します。\n" +
-            "2. 戻って「開発者向けオプション」を開き、USBデバッグ（あればネットワーク/ワイヤレスデバッグも）をオンにします。\n" +
-            "3. IPアドレスは 設定 > ネットワークとインターネット > 接続中のWi-Fi で確認できます。\n" +
-            "4. ここにIPを入力して「接続」を押し、テレビに表示される「デバッグを許可しますか？」を承認します。\n" +
-            "PCとテレビは同じWi-Fiネットワークに接続してください。ポートはほぼ常に5555です。"
+        "Fire TV では「マイ Fire TV」>「開発者オプション」で ADB デバッグをオンにします。IP は「バージョン情報」>「ネットワーク」で確認できます。\n" +
+            "Android TV では開発者向けオプションでネットワークまたはワイヤレス デバッグを確認します。IP はネットワーク設定にあります。\n" +
+            "両方を同じネットワークに接続し、テレビのデバッグ許可を承認してください。コードが表示された場合は先にペア設定します。"
     override val wirelessAdbConnectHint: String =
         "IPアドレス、デバイスの電源、このPCと同じWi-Fiに接続されているか、デバッグが有効かを確認してください。"
     override val logFilter: String = "フィルター (例: *:E)"

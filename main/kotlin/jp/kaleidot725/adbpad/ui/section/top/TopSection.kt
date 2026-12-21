@@ -9,6 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,7 +25,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeDown
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.SettingsRemote
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -65,6 +70,7 @@ import jp.kaleidot725.adbpad.ui.common.resource.clickableBackground
 import jp.kaleidot725.adbpad.ui.component.button.CommandIconButton
 import jp.kaleidot725.adbpad.ui.section.top.component.DeviceStatusDot
 import jp.kaleidot725.adbpad.ui.section.top.component.DropDownDeviceMenu
+import jp.kaleidot725.adbpad.ui.section.top.component.RemoteWindow
 import jp.kaleidot725.adbpad.ui.section.top.component.ScrcpyErrorDialog
 import jp.kaleidot725.adbpad.ui.section.top.component.ScrcpyTierDialog
 import jp.kaleidot725.adbpad.ui.section.top.component.WirelessAdbDialog
@@ -81,20 +87,12 @@ fun TopSection(
     isAlwaysOnTop: Boolean = false,
     onToggleAlwaysOnTop: () -> Unit = {},
 ) {
+    if (topState.showRemote) {
+        RemoteWindow(topState, onTopAction)
+    }
+
     if (topState.showWirelessAdbDialog) {
-        WirelessAdbDialog(
-            status = topState.wirelessAdbStatus,
-            loading = topState.wirelessAdbLoading,
-            initialTarget = topState.lastWirelessAdbTarget,
-            initialName = topState.lastWirelessAdbName,
-            isEditing = topState.editingSavedDevice != null,
-            onSave = { host, port, name -> onTopAction(TopAction.SaveWirelessDevice(host, port, name)) },
-            onRemove = { onTopAction(TopAction.RemoveSavedDevice) },
-            onConnect = { host, port, name -> onTopAction(TopAction.ConnectWirelessAdb(host, port, name)) },
-            onPair = { host, port, code -> onTopAction(TopAction.PairWirelessAdb(host, port, code)) },
-            onDisconnect = { host, port -> onTopAction(TopAction.DisconnectWirelessAdb(host, port)) },
-            onDismiss = { onTopAction(TopAction.CloseWirelessAdb) },
-        )
+        WirelessAdbDialog(topState, onTopAction)
     }
 
     topState.scrcpyError?.let { message ->
@@ -118,9 +116,10 @@ fun TopSection(
         )
     }
 
-    Box(
+    BoxWithConstraints(
         modifier = Modifier.fillMaxWidth().height(50.dp),
     ) {
+        val compact = maxWidth < 990.dp
         Row(
             modifier = Modifier.fillMaxSize().padding(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -128,7 +127,7 @@ fun TopSection(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 8.dp),
             ) {
                 TopSectionIconButton(
                     tooltip = "Menu",
@@ -144,8 +143,27 @@ fun TopSection(
                     onConnectSavedDevice = { onTopAction(TopAction.ConnectSavedDevice(it)) },
                     onEditSavedDevice = { onTopAction(TopAction.EditSavedDevice(it)) },
                     onAddDevice = { onTopAction(TopAction.OpenWirelessAdb) },
-                    modifier = Modifier.width(200.dp),
+                    modifier = Modifier.width(if (compact) 168.dp else 200.dp),
                 )
+
+                val toggleRemote = { onTopAction(if (topState.showRemote) TopAction.CloseRemote else TopAction.OpenRemote) }
+                if (compact) {
+                    TopSectionIconButton(Language.remoteTitle, Icons.Default.SettingsRemote, toggleRemote)
+                } else {
+                    FilledTonalButton(
+                        onClick = toggleRemote,
+                        contentPadding = PaddingValues(horizontal = 12.dp),
+                        colors =
+                            ButtonDefaults.filledTonalButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onSurface,
+                            ),
+                    ) {
+                        Icon(Icons.Default.SettingsRemote, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(Language.remoteTitle)
+                    }
+                }
 
                 TopSectionIconButton(
                     tooltip = Language.tooltipRefresh,
@@ -157,6 +175,7 @@ fun TopSection(
                 TopSectionIconButton(
                     tooltip = Language.tooltipScrcpy,
                     icon = Lucide.ScreenShare,
+                    enabled = topState.selectedDevice?.isReady == true,
                     onClick = { onTopAction(TopAction.OpenScrcpyTierDialog) },
                 )
 
@@ -166,7 +185,7 @@ fun TopSection(
                     onClick = {
                         topState.selectedDevice?.let { onOpenDeviceSettings(it) }
                     },
-                    enabled = topState.selectedDevice != null,
+                    enabled = topState.selectedDevice?.isReady == true,
                 )
 
                 TopSectionIconButton(
@@ -186,14 +205,14 @@ fun TopSection(
                     tooltip = Language.tooltipCheckDeviceLiveness,
                     icon = Lucide.HeartPulse,
                     onClick = { onTopAction(TopAction.CheckDeviceLiveness) },
-                    enabled = topState.selectedDevice != null,
+                    enabled = topState.selectedDevice?.isReady == true,
                 )
 
                 TopSectionIconButton(
                     tooltip = Language.tooltipRestartDevice,
                     icon = Lucide.RotateCw,
                     onClick = { onTopAction(TopAction.RestartDevice) },
-                    enabled = topState.selectedDevice != null,
+                    enabled = topState.selectedDevice?.isReady == true,
                 )
             }
 
@@ -201,9 +220,9 @@ fun TopSection(
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 8.dp),
             ) {
-                val enabled = topState.selectedDevice != null
+                val enabled = topState.selectedDevice?.isReady == true
 
                 TopSectionIconButton(
                     tooltip = Language.menuWindowAlwaysOnTop,
@@ -344,7 +363,7 @@ private fun TopSectionIconButton(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun CommandTooltip(
+internal fun CommandTooltip(
     text: String,
     tooltipPlacement: TooltipPlacement =
         TooltipPlacement.ComponentRect(

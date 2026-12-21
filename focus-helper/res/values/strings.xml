@@ -1,0 +1,3 @@
+<resources>
+    <string name="description">Shows the focused element on screen and shares UI labels and bounds with QA-Adbpad over ADB while tracking. No network access. Stops after 20 seconds without a desktop connection.</string>
+</resources>

@@ -31,6 +31,22 @@ jobs:
           # hand. A release where the two differ would offer itself as an update forever.
           app=$(sed -n 's/.*const val CURRENT = "\([^"]*\)".*/\1/p' core/domain/main/kotlin/jp/kaleidot725/adbpad/domain/model/update/AppVersion.kt)
           test "$app" = "$version" || { echo "AppVersion.CURRENT ($app) does not match packageVersion ($version)"; exit 1; }
+          node scripts/comments.mjs
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: "corretto"
+          java-version: "17"
+      - name: Build and verify the shared Android helper
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.1"
+          java focus-helper/Build.java "$ANDROID_HOME" build/focus-helper
+          test -s build/focus-helper/qa-focus.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: focus-helper
+          path: build/focus-helper/qa-focus.apk
+          if-no-files-found: error
 
   build:
     needs: version
@@ -49,8 +65,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      ORG_GRADLE_PROJECT_focusHelperApk: release-tools/qa-focus.apk
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: focus-helper
+          path: release-tools
       - uses: actions/setup-java@v5
         with:
           distribution: "corretto"
@@ -67,7 +88,7 @@ jobs:
       - name: Build Linux packages
         if: matrix.name == 'linux'
         run: |
-          ./gradlew packageDeb
+          ./gradlew jvmTest ktlintCheck packageDeb
           mkdir dist
           cp "$(find build/compose/binaries -name '*.deb' | head -n 1)" "dist/QA-Adbpad-$VERSION-linux-x64.deb"
           # Portable build for distros that do not use .deb: unpack and run bin/QA-Adbpad.
@@ -81,9 +102,43 @@ jobs:
           mkdir dist
           cp "$(find build/compose/binaries -name '*.dmg' | head -n 1)" "dist/QA-Adbpad-$VERSION-${{ matrix.name }}.dmg"
 
+      - name: Verify Windows package contents
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          $msi = (Resolve-Path "dist/QA-Adbpad-$env:VERSION.msi").Path
+          $dest = Join-Path $env:RUNNER_TEMP 'expanded'
+          $proc = Start-Process msiexec.exe -ArgumentList "/a `"$msi`" /qn TARGETDIR=`"$dest`"" -WindowStyle Hidden -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw "MSI extraction failed with $($proc.ExitCode)" }
+          $tools = Join-Path $dest 'QA-Adbpad/app/resources/tools'
+          Get-Item "$tools/adb.exe", "$tools/scrcpy.exe"
+          if ((Get-FileHash "$tools/qa-focus.apk").Hash -ne (Get-FileHash release-tools/qa-focus.apk).Hash) { throw 'Incorrect helper' }
+
+      - name: Verify Linux and macOS package contents
+        if: matrix.name != 'windows'
+        shell: bash
+        run: |
+          verify() {
+            local helper
+            helper=$(find "$1" -type f -name qa-focus.apk)
+            cmp release-tools/qa-focus.apk "$helper"
+            test -s "$(dirname "$helper")/adb"
+            test -s "$(dirname "$helper")/scrcpy"
+          }
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            dpkg-deb -x dist/*.deb "$RUNNER_TEMP/deb"
+            mkdir "$RUNNER_TEMP/portable"
+            tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/portable"
+            verify "$RUNNER_TEMP/deb"
+            verify "$RUNNER_TEMP/portable"
+          else
+            hdiutil attach dist/*.dmg -readonly -nobrowse -mountpoint "$RUNNER_TEMP/image"
+            trap 'hdiutil detach "$RUNNER_TEMP/image"' EXIT
+            verify "$RUNNER_TEMP/image"
+          fi
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.name }}
+          name: package-${{ matrix.name }}
           path: dist/*
           if-no-files-found: error
 
@@ -95,6 +150,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: dist
+          pattern: package-*
           merge-multiple: true
 
       - name: Create release
@@ -103,6 +159,9 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           ls -la dist
+          for file in "$VERSION.msi" "$VERSION"-macos-{arm64,x64}.dmg "$VERSION"-linux-x64.{deb,tar.gz}; do
+            test -s "dist/QA-Adbpad-$file"
+          done
           gh release create "v$VERSION" dist/* \
             --target "$GITHUB_SHA" \
             --title "QA-Adbpad v$VERSION" \

@@ -3,6 +3,7 @@ package jp.kaleidot725.adbpad
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.window.application
 import jp.kaleidot725.adbpad.di.domainModule
 import jp.kaleidot725.adbpad.di.repositoryModule
@@ -31,6 +32,7 @@ import jp.kaleidot725.adbpad.ui.section.top.TopSection
 import jp.kaleidot725.adbpad.ui.section.top.TopStateHolder
 import jp.kaleidot725.pulse.mvi.PulseApp
 import jp.kaleidot725.pulse.mvi.PulseContent
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.splitpane.ExperimentalSplitPaneApi
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
@@ -39,6 +41,7 @@ import org.koin.core.context.startKoin
 fun main() {
     startKoin { modules(repositoryModule, domainModule, stateHolderModule) }
     application {
+        val scope = rememberCoroutineScope()
         val mainStateHolder
             by remember { mutableStateOf(GlobalContext.get().get<MainStateHolder>()) }
         val commandStateHolder: CommandStateHolder
@@ -82,7 +85,13 @@ fun main() {
                 MainScreen(
                     state = state,
                     onAction = onAction,
-                    onExitApplication = { exitApplication() },
+                    onExitApplication = {
+                        scope.launch {
+                            topStateHolder.shutdownRemote()
+                            onAction(MainAction.Shutdown)
+                            exitApplication()
+                        }
+                    },
                     topContent = {
                         PulseContent(
                             store = topStateHolder,

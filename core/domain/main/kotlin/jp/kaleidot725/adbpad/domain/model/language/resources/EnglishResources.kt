@@ -257,6 +257,26 @@ object EnglishResources : StringResources {
     override val sortByNameDesc: String = "Name(Desc)"
 
     override val tooltipRefresh: String = "Refresh"
+    override val remoteQuickSettings = "Quick settings"
+    override val remoteAccessibility = "Accessibility"
+    override val remoteCaptions = "Captions"
+    override val remoteNetwork = "Network"
+    override val remoteDeveloper = "Developer options"
+    override val remoteContrast = "High contrast text"
+    override val remoteInversion = "Invert colors"
+    override val remoteSettingsError = "Couldn’t verify the change. Check settings on the device."
+    override val remoteTitle = "Remote"
+    override val remoteMenu = "Menu"
+    override val remoteUp = "Up"
+    override val remoteDown = "Down"
+    override val remoteLeft = "Left"
+    override val remoteRight = "Right"
+    override val remoteOk = "OK"
+    override val remoteRewind = "Rewind"
+    override val remotePlayPause = "Play or pause"
+    override val remoteFastForward = "Fast forward"
+    override val remoteHint = "Arrows to move · Enter for OK · Backspace to go back"
+    override val remoteFailed = "Couldn’t send the key. Check the connection."
     override val tooltipPower: String = "Power"
     override val tooltipVolumeUp: String = "Volume Up"
     override val tooltipVolumeDown: String = "Volume Down"
@@ -268,9 +288,26 @@ object EnglishResources : StringResources {
     override val tooltipCheckDeviceLiveness: String = "Check if device is responding"
     override val tooltipRestartDevice: String = "Restart device (adb reboot)"
 
+    override val chooseDevice = "Select a device"
+    override val transportNetwork = "Network"
+    override val transportEmulator = "Emulator"
+    override val usbOffline = "Check the cable and USB debugging"
+    override val useUsbAddress = "Use Wi-Fi IP from USB"
+    override val usbAddressMissing = "No Wi-Fi address found. Check Wi-Fi or enter the IP manually."
+    override val directAdbHint =
+        "For Fire TV or Android TV with network debugging, try port 5555. For Wireless debugging, use the port on its main screen."
+    override val pairAdbHint =
+        "In Wireless debugging, choose Pair device with pairing code. Enter the temporary port and six-digit code."
+    override val pairedHint = "Paired. Enter the connection port on the main Wireless debugging screen, then connect."
+    override val pairingPort = "Pairing port"
+    override val autoReconnect = "Auto-reconnect this device (one at a time)"
+    override val invalidEndpoint = "Enter an IP address or hostname and a port from 1 to 65535."
+    override val connectionTimeout = "Device not ready. Check the debugging prompt, then retry."
+    override val saveDeviceFailed = "Could not save device settings."
+    override val duplicateAddress = "Another saved device already uses this address."
     override val wirelessAdbTitle: String = "Wireless ADB"
     override val wirelessAdbHost: String = "IP Address"
-    override val wirelessAdbPort: String = "Port"
+    override val wirelessAdbPort = "Connection port"
     override val wirelessAdbPairingCode: String = "Pairing Code"
     override val wirelessAdbDeviceName: String = "Device Name (optional)"
     override val wirelessAdbConnect: String = "Connect"
@@ -392,11 +429,9 @@ object EnglishResources : StringResources {
     override val wirelessAdbHelpTitle: String =
         "Where do I find these?"
     override val wirelessAdbHelp: String =
-        "1. On the TV open Settings > Device Preferences > About and press 'Build' 7 times.\n" +
-            "2. Go back, open Developer options and turn on USB debugging (and Network or Wireless debugging if listed).\n" +
-            "3. The IP address is under Settings > Network & Internet > your Wi-Fi network.\n" +
-            "4. Type the IP here and press Connect, then accept the 'Allow debugging?' prompt on the TV.\n" +
-            "The PC and the TV must be on the same Wi-Fi network. The port is almost always 5555."
+        "On Fire TV, turn on ADB Debugging under My Fire TV > Developer Options. Find the IP under About > Network.\n" +
+            "On Android TV, check Developer options for network or wireless debugging. Find the IP in Network settings.\n" +
+            "Connect both devices to the same network. Accept the debugging prompt on the TV. If a pairing code is shown, use Pair first."
     override val wirelessAdbConnectHint: String =
         "Check the IP address, that the device is on and on the same Wi-Fi as this computer, and that debugging is turned on."
     override val logFilter: String = "Advanced (optional): logcat filter, e.g. *:E"

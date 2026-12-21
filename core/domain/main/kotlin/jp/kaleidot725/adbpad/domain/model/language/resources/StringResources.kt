@@ -246,6 +246,26 @@ interface StringResources {
     val sortByNameDesc: String
 
     val tooltipRefresh: String
+    val remoteQuickSettings: String
+    val remoteAccessibility: String
+    val remoteCaptions: String
+    val remoteNetwork: String
+    val remoteDeveloper: String
+    val remoteContrast: String
+    val remoteInversion: String
+    val remoteSettingsError: String
+    val remoteTitle: String
+    val remoteMenu: String
+    val remoteUp: String
+    val remoteDown: String
+    val remoteLeft: String
+    val remoteRight: String
+    val remoteOk: String
+    val remoteRewind: String
+    val remotePlayPause: String
+    val remoteFastForward: String
+    val remoteHint: String
+    val remoteFailed: String
     val tooltipPower: String
     val tooltipVolumeUp: String
     val tooltipVolumeDown: String
@@ -257,6 +277,21 @@ interface StringResources {
     val tooltipCheckDeviceLiveness: String
     val tooltipRestartDevice: String
 
+    val chooseDevice: String
+    val transportNetwork: String
+    val transportEmulator: String
+    val usbOffline: String
+    val useUsbAddress: String
+    val usbAddressMissing: String
+    val directAdbHint: String
+    val pairAdbHint: String
+    val pairedHint: String
+    val pairingPort: String
+    val autoReconnect: String
+    val invalidEndpoint: String
+    val connectionTimeout: String
+    val saveDeviceFailed: String
+    val duplicateAddress: String
     val wirelessAdbTitle: String
     val wirelessAdbHost: String
     val wirelessAdbPort: String

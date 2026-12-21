@@ -258,6 +258,26 @@ object TurkishResources : StringResources {
     override val sortByNameDesc: String = " İsim (azalan sıra)"
 
     override val tooltipRefresh: String = "Yenile"
+    override val remoteQuickSettings = "Hızlı ayarlar"
+    override val remoteAccessibility = "Erişilebilirlik"
+    override val remoteCaptions = "Altyazılar"
+    override val remoteNetwork = "Ağ"
+    override val remoteDeveloper = "Geliştirici seçenekleri"
+    override val remoteContrast = "Yüksek kontrastlı metin"
+    override val remoteInversion = "Renkleri ters çevir"
+    override val remoteSettingsError = "Değişiklik doğrulanamadı. Cihaz ayarlarını kontrol edin."
+    override val remoteTitle = "Kumanda"
+    override val remoteMenu = "Menü"
+    override val remoteUp = "Yukarı"
+    override val remoteDown = "Aşağı"
+    override val remoteLeft = "Sol"
+    override val remoteRight = "Sağ"
+    override val remoteOk = "Tamam"
+    override val remoteRewind = "Geri sar"
+    override val remotePlayPause = "Oynat veya duraklat"
+    override val remoteFastForward = "İleri sar"
+    override val remoteHint = "Ok tuşlarıyla gezin · Enter ile seçin · Backspace ile geri dönün"
+    override val remoteFailed = "Tuş gönderilemedi. Bağlantıyı kontrol edin."
     override val tooltipPower: String = "Güç"
     override val tooltipVolumeUp: String = "Sesi Artır"
     override val tooltipVolumeDown: String = "Sesi Azalt"
@@ -269,9 +289,26 @@ object TurkishResources : StringResources {
     override val tooltipCheckDeviceLiveness: String = "Cihazin yanit verip vermedigini kontrol et"
     override val tooltipRestartDevice: String = "Cihazi yeniden baslat (adb reboot)"
 
+    override val chooseDevice = "Cihaz seçin"
+    override val transportNetwork = "Ağ"
+    override val transportEmulator = "Emülatör"
+    override val usbOffline = "Kabloyu ve USB hata ayıklamayı kontrol edin"
+    override val useUsbAddress = "USB üzerinden Wi-Fi IP adresini al"
+    override val usbAddressMissing = "Wi-Fi adresi bulunamadı. Wi-Fi bağlantısını kontrol edin veya IP adresini girin."
+    override val directAdbHint =
+        "Ağ hata ayıklama açıkken Fire TV veya Android TV için 5555 portunu deneyin. Kablosuz hata ayıklamada ana ekrandaki portu kullanın."
+    override val pairAdbHint =
+        "Kablosuz hata ayıklamada kodla eşleştirmeyi seçin. Geçici portu ve altı haneli kodu girin."
+    override val pairedHint = "Eşleştirildi. Kablosuz hata ayıklama ana ekranındaki bağlantı portunu girip bağlanın."
+    override val pairingPort = "Eşleştirme portu"
+    override val autoReconnect = "Bu cihaza otomatik bağlan (tek cihaz)"
+    override val invalidEndpoint = "IP veya ana bilgisayar adını ve 1–65535 arasında bir port girin."
+    override val connectionTimeout = "Cihaz hazır değil. Hata ayıklama iznini kontrol edip yeniden deneyin."
+    override val saveDeviceFailed = "Cihaz ayarları kaydedilemedi."
+    override val duplicateAddress = "Bu adres başka bir kayıtlı cihaz tarafından kullanılıyor."
     override val wirelessAdbTitle: String = "Kablosuz ADB"
     override val wirelessAdbHost: String = "IP Adresi"
-    override val wirelessAdbPort: String = "Port"
+    override val wirelessAdbPort = "Bağlantı portu"
     override val wirelessAdbPairingCode: String = "Eşleştirme Kodu"
     override val wirelessAdbDeviceName: String = "Cihaz Adı (isteğe bağlı)"
     override val wirelessAdbConnect: String = "Bağlan"
@@ -393,11 +430,9 @@ object TurkishResources : StringResources {
     override val wirelessAdbHelpTitle: String =
         "Bunları nerede bulurum?"
     override val wirelessAdbHelp: String =
-        "1. TV’de Ayarlar > Cihaz Tercihleri > Hakkında bölümünü açın ve 'Derleme'ye 7 kez basın.\n" +
-            "2. Geri dönün, Geliştirici seçeneklerini açın ve USB hata ayıklamayı (varsa Ağ/Kablosuz hata ayıklamayı da) açın.\n" +
-            "3. IP adresi Ayarlar > Ağ ve İnternet > Wi-Fi ağınız altında bulunur.\n" +
-            "4. IP’yi buraya yazıp Bağlan’a basın, ardından TV’deki 'Hata ayıklamaya izin verilsin mi?' istemini onaylayın.\n" +
-            "Bilgisayar ve TV aynı Wi-Fi ağında olmalıdır. Port neredeyse her zaman 5555’tir."
+        "Fire TV için Fire TV’m > Geliştirici Seçenekleri altında ADB hata ayıklamayı açın. IP için Hakkında > Ağ bölümüne bakın.\n" +
+            "Android TV için Geliştirici seçeneklerinde ağ veya kablosuz hata ayıklamayı kontrol edin. IP adresi ağ ayarlarındadır.\n" +
+            "İki cihazı aynı ağa bağlayın. TV’de izni onaylayın. Kod gösterilirse önce eşleştirin."
     override val wirelessAdbConnectHint: String =
         "IP adresini, cihazın açık ve bu bilgisayarla aynı Wi-Fi’de olduğunu ve hata ayıklamanın açık olduğunu kontrol edin."
     override val logFilter: String = "Filtre (ör. *:E)"

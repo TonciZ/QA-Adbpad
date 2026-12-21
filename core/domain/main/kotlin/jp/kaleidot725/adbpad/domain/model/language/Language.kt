@@ -479,6 +479,46 @@ object Language : StringResources {
 
     override val tooltipRefresh: String
         get() = getCurrentResources().tooltipRefresh
+    override val remoteQuickSettings: String
+        get() = getCurrentResources().remoteQuickSettings
+    override val remoteAccessibility: String
+        get() = getCurrentResources().remoteAccessibility
+    override val remoteCaptions: String
+        get() = getCurrentResources().remoteCaptions
+    override val remoteNetwork: String
+        get() = getCurrentResources().remoteNetwork
+    override val remoteDeveloper: String
+        get() = getCurrentResources().remoteDeveloper
+    override val remoteContrast: String
+        get() = getCurrentResources().remoteContrast
+    override val remoteInversion: String
+        get() = getCurrentResources().remoteInversion
+    override val remoteSettingsError: String
+        get() = getCurrentResources().remoteSettingsError
+    override val remoteTitle: String
+        get() = getCurrentResources().remoteTitle
+    override val remoteMenu: String
+        get() = getCurrentResources().remoteMenu
+    override val remoteUp: String
+        get() = getCurrentResources().remoteUp
+    override val remoteDown: String
+        get() = getCurrentResources().remoteDown
+    override val remoteLeft: String
+        get() = getCurrentResources().remoteLeft
+    override val remoteRight: String
+        get() = getCurrentResources().remoteRight
+    override val remoteOk: String
+        get() = getCurrentResources().remoteOk
+    override val remoteRewind: String
+        get() = getCurrentResources().remoteRewind
+    override val remotePlayPause: String
+        get() = getCurrentResources().remotePlayPause
+    override val remoteFastForward: String
+        get() = getCurrentResources().remoteFastForward
+    override val remoteHint: String
+        get() = getCurrentResources().remoteHint
+    override val remoteFailed: String
+        get() = getCurrentResources().remoteFailed
     override val tooltipPower: String
         get() = getCurrentResources().tooltipPower
     override val tooltipVolumeUp: String
@@ -500,6 +540,36 @@ object Language : StringResources {
     override val tooltipRestartDevice: String
         get() = getCurrentResources().tooltipRestartDevice
 
+    override val chooseDevice: String
+        get() = getCurrentResources().chooseDevice
+    override val transportNetwork: String
+        get() = getCurrentResources().transportNetwork
+    override val transportEmulator: String
+        get() = getCurrentResources().transportEmulator
+    override val usbOffline: String
+        get() = getCurrentResources().usbOffline
+    override val useUsbAddress: String
+        get() = getCurrentResources().useUsbAddress
+    override val usbAddressMissing: String
+        get() = getCurrentResources().usbAddressMissing
+    override val directAdbHint: String
+        get() = getCurrentResources().directAdbHint
+    override val pairAdbHint: String
+        get() = getCurrentResources().pairAdbHint
+    override val pairedHint: String
+        get() = getCurrentResources().pairedHint
+    override val pairingPort: String
+        get() = getCurrentResources().pairingPort
+    override val autoReconnect: String
+        get() = getCurrentResources().autoReconnect
+    override val invalidEndpoint: String
+        get() = getCurrentResources().invalidEndpoint
+    override val connectionTimeout: String
+        get() = getCurrentResources().connectionTimeout
+    override val saveDeviceFailed: String
+        get() = getCurrentResources().saveDeviceFailed
+    override val duplicateAddress: String
+        get() = getCurrentResources().duplicateAddress
     override val wirelessAdbTitle: String
         get() = getCurrentResources().wirelessAdbTitle
     override val wirelessAdbHost: String
@@ -742,6 +812,14 @@ object Language : StringResources {
     ): String = String.format(commandManualTimeZoneDetailsFormat, timeZoneId, utcOffset)
 
     private var currentType: Type = Type.ENGLISH
+
+    fun qa(label: QaLabel): String =
+        when (currentType) {
+            Type.ENGLISH -> label.english
+            Type.JAPANESE -> label.japanese
+            Type.CHINESE -> label.chinese
+            Type.TURKISH -> label.turkish
+        }
 
     fun switch(type: Type) {
         currentType = type

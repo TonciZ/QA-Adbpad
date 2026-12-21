@@ -165,10 +165,7 @@ fun MainScreen(
     Window(
         title = Language.windowTitle,
         icon = painterResource("icon.png"),
-        onCloseRequest = {
-            onAction(MainAction.Shutdown)
-            onExitApplication()
-        },
+        onCloseRequest = onExitApplication,
         state = windowState,
         alwaysOnTop = state.isAlwaysOnTop,
         onPreviewKeyEvent = { event ->

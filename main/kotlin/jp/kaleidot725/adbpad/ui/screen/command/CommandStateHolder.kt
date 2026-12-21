@@ -23,6 +23,7 @@ import jp.kaleidot725.pulse.mvi.PulseStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class CommandStateHolder(
@@ -47,12 +48,10 @@ class CommandStateHolder(
 
     override fun onSetup() {
         coroutineScope.launch {
-            getSelectedDeviceFlowUseCase().collect { device ->
-                update { this.copy(selectedDevice = device, notice = null) }
+            getSelectedDeviceFlowUseCase().collectLatest { device ->
+                update { copy(selectedDevice = device, notice = null, toggleStates = emptyMap()) }
                 if (device != null) {
                     queryToggleStates(device)
-                } else {
-                    update { copy(toggleStates = emptyMap()) }
                 }
             }
         }
@@ -202,6 +201,8 @@ class CommandStateHolder(
             try {
                 val output = normalCommandRepository.queryShell(device, def.queryCommand)
                 states[def.onKey] = def.parseIsOn(output)
+            } catch (e: CancellationException) {
+                throw e
             } catch (_: Exception) {
                 states[def.onKey] = null
             }
@@ -214,12 +215,13 @@ class CommandStateHolder(
         if (input.isBlank() || customCommandJob?.isActive == true) return
         customCommandJob =
             coroutineScope.launch {
+                val serial = getSelectedDeviceFlowUseCase.commandSerial()
                 val entry = input.trim()
                 val history = (listOf(entry) + state.value.customCommandHistory.filter { it != entry }).take(MAX_HISTORY)
                 update { copy(isCustomCommandRunning = true, customCommandHistory = history, notice = null) }
                 try {
                     settingRepository.updateCustomCommandHistory(history)
-                    executeCustomCommandUseCase(input) { state.value.selectedDevice?.serial }
+                    executeCustomCommandUseCase(input, serial)
                 } finally {
                     update { copy(isCustomCommandRunning = false) }
                 }

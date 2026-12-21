@@ -31,8 +31,45 @@ val bundledScrcpyAssets =
             ("scrcpy-macos-x86_64-v$bundledScrcpyVersion.tar.gz" to "ee2a7223bc8dbdc4f482db1134bcf441178dafb833492b71ca4c22090c58ce72"),
     )
 val bundledResourcesDir = layout.buildDirectory.dir("bundledResources")
+val focusDirectory = layout.buildDirectory.dir("focus-helper")
+val releaseHelper = providers.gradleProperty("focusHelperApk").orNull?.let(::file)
+val androidSdkDir =
+    listOfNotNull(
+        System.getenv("ANDROID_HOME"),
+        System.getenv("ANDROID_SDK_ROOT"),
+        System.getenv("LOCALAPPDATA")?.let { "$it/Android/Sdk" },
+        "${System.getProperty("user.home")}/Android/Sdk",
+        "${System.getProperty("user.home")}/Library/Android/sdk",
+    ).map(::file).firstOrNull {
+        it.resolve("platforms/android-35/android.jar").isFile && it.resolve("build-tools/35.0.1").isDirectory
+    }
+
+val buildFocusHelper by tasks.registering {
+    val sdk = androidSdkDir
+    val destination = focusDirectory
+    val source = file("focus-helper/Build.java")
+    val jdk = System.getProperty("java.home")
+    inputs.dir("focus-helper")
+    inputs.property("androidSdk", sdk?.absolutePath.orEmpty())
+    outputs.file(destination.map { it.file("qa-focus.apk") })
+    val useSdk = sdk != null && releaseHelper == null
+    onlyIf { useSdk }
+    doLast {
+        val process =
+            ProcessBuilder(
+                "$jdk/bin/java",
+                source.absolutePath,
+                checkNotNull(sdk).absolutePath,
+                destination.get().asFile.absolutePath,
+            ).inheritIO().start()
+        check(process.waitFor() == 0) { "Focus helper build failed" }
+    }
+}
 
 val prepareBundledTools by tasks.registering {
+    dependsOn(buildFocusHelper)
+    val helper = releaseHelper ?: if (androidSdkDir != null) focusDirectory.get().file("qa-focus.apk").asFile else null
+    if (helper != null) inputs.file(helper)
     val version = bundledScrcpyVersion
     val assets = bundledScrcpyAssets
     val downloadsDir = layout.buildDirectory.dir("downloads")
@@ -81,6 +118,7 @@ val prepareBundledTools by tasks.registering {
 
         val toolsDir = root.resolve("$os-$arch/tools")
         toolsDir.mkdirs()
+        helper?.copyTo(toolsDir.resolve("qa-focus.apk"))
         if (assetName.endsWith(".zip")) {
             ZipFile(archive).use { zip ->
                 for (entry in zip.entries()) {
@@ -154,7 +192,7 @@ compose.desktop {
 
         nativeDistributions {
             packageName = "QA-Adbpad"
-            packageVersion = "1.8.0"
+            packageVersion = "1.10.2"
             description = "Android Debug Bridge GUI Application for QA testing, including Android TV"
             copyright = "Copyright (c) 2026 TonciZ. Based on AdbPad (c) 2025 kaleidot725."
             vendor = "TonciZ"

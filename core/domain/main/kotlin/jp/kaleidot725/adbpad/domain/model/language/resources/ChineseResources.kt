@@ -257,6 +257,26 @@ object ChineseResources : StringResources {
     override val sortByNameDesc: String = "名稱(降序)"
 
     override val tooltipRefresh: String = "刷新"
+    override val remoteQuickSettings = "快捷设置"
+    override val remoteAccessibility = "无障碍"
+    override val remoteCaptions = "字幕"
+    override val remoteNetwork = "网络"
+    override val remoteDeveloper = "开发者选项"
+    override val remoteContrast = "高对比度文字"
+    override val remoteInversion = "颜色反转"
+    override val remoteSettingsError = "无法验证更改，请检查设备设置。"
+    override val remoteTitle = "遥控器"
+    override val remoteMenu = "菜单"
+    override val remoteUp = "上"
+    override val remoteDown = "下"
+    override val remoteLeft = "左"
+    override val remoteRight = "右"
+    override val remoteOk = "确定"
+    override val remoteRewind = "快退"
+    override val remotePlayPause = "播放或暂停"
+    override val remoteFastForward = "快进"
+    override val remoteHint = "方向键移动 · Enter 确认 · Backspace 返回"
+    override val remoteFailed = "无法发送按键。请检查连接。"
     override val tooltipPower: String = "电源"
     override val tooltipVolumeUp: String = "音量增大"
     override val tooltipVolumeDown: String = "音量减小"
@@ -268,9 +288,24 @@ object ChineseResources : StringResources {
     override val tooltipCheckDeviceLiveness: String = "检查设备是否响应"
     override val tooltipRestartDevice: String = "重启设备 (adb reboot)"
 
+    override val chooseDevice = "选择设备"
+    override val transportNetwork = "网络"
+    override val transportEmulator = "模拟器"
+    override val usbOffline = "请检查数据线和 USB 调试"
+    override val useUsbAddress = "通过 USB 获取 Wi-Fi IP"
+    override val usbAddressMissing = "找不到 Wi-Fi 地址。请检查 Wi-Fi 或手动输入 IP。"
+    override val directAdbHint = "Fire TV 或支持网络调试的 Android TV 可尝试端口 5555。无线调试请使用其主页面上的端口。"
+    override val pairAdbHint = "在无线调试中选择使用配对码配对，输入临时端口和六位配对码。"
+    override val pairedHint = "已配对。请输入无线调试主页面上的连接端口，然后连接。"
+    override val pairingPort = "配对端口"
+    override val autoReconnect = "自动重连此设备（仅限一台）"
+    override val invalidEndpoint = "请输入 IP 或主机名及 1 到 65535 之间的端口。"
+    override val connectionTimeout = "设备未就绪。请检查调试授权提示并重试。"
+    override val saveDeviceFailed = "无法保存设备设置。"
+    override val duplicateAddress = "此地址已用于另一台已保存设备。"
     override val wirelessAdbTitle: String = "无线ADB"
     override val wirelessAdbHost: String = "IP地址"
-    override val wirelessAdbPort: String = "端口"
+    override val wirelessAdbPort = "连接端口"
     override val wirelessAdbPairingCode: String = "配对码"
     override val wirelessAdbDeviceName: String = "设备名称（可选）"
     override val wirelessAdbConnect: String = "连接"
@@ -392,11 +427,9 @@ object ChineseResources : StringResources {
     override val wirelessAdbHelpTitle: String =
         "在哪里可以找到这些信息？"
     override val wirelessAdbHelp: String =
-        "1. 在电视上打开 设置 > 设备偏好设置 > 关于，连续按 7 次“版本号”。\n" +
-            "2. 返回并打开“开发者选项”，开启 USB 调试（如有网络/无线调试也请开启）。\n" +
-            "3. IP 地址位于 设置 > 网络和互联网 > 当前 Wi-Fi 网络。\n" +
-            "4. 在此输入 IP 并点击“连接”，然后在电视上接受“允许调试？”提示。\n" +
-            "电脑和电视必须在同一个 Wi-Fi 网络中。端口几乎总是 5555。"
+        "在 Fire TV 上，进入“我的 Fire TV”>“开发者选项”并开启 ADB 调试。可在“关于”>“网络”中查看 IP。\n" +
+            "在 Android TV 上，进入开发者选项查看网络或无线调试设置。在网络设置中查看 IP。\n" +
+            "请将两台设备连接到同一网络，并在电视上允许调试。如果显示配对码，请先选择配对。"
     override val wirelessAdbConnectHint: String =
         "请检查 IP 地址、设备是否开机并与此电脑在同一 Wi-Fi，以及是否已开启调试。"
     override val logFilter: String = "过滤 (例: *:E)"

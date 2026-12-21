@@ -62,6 +62,7 @@ object SettingFileCreator {
         val scrcpySettings: ScrcpySettings = ScrcpySettings(),
         val accentColor: AccentColor = AccentColor.BLUE,
         val scrcpyTierPresets: ScrcpyTierPresets = ScrcpyTierPresets(),
+        val selectedDeviceSerial: String? = null,
         val lastWirelessAdbTarget: WirelessAdbTarget = WirelessAdbTarget(),
         val savedWirelessDevices: List<WirelessAdbTarget> = emptyList(),
         val customCommandHistory: List<String> = emptyList(),
